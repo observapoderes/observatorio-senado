@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redes } from '@/lib/meta'
-import { Cod, Secao } from '@/components/texto'
+import { Cod, Externa, Secao } from '@/components/texto'
 import { estiloBotao } from '@/components/ui'
 import { sourceFileHref, sourcePublication, type PublicSourceFile } from '@/lib/public-source'
 
@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/codigo/' },
   ...redes(TITULO, DESCRICAO, '/codigo/', 'website'),
 }
+
+/** Espelho público do pacote. É o único repositório que o gerador do pacote e a auditoria do site aceitam. */
+const ESPELHO = 'github.com/observapoderes/observatorio-senado'
 
 const GRUPOS = [
   {
@@ -87,6 +90,9 @@ export default function CodigoPage() {
             Baixar o pacote (.zip)
           </a>
         </div>
+        <p className="corpo texto-medida mt-5 break-words">
+          O mesmo pacote tem espelho público no GitHub, com um commit por edição: <Externa href={`https://${ESPELHO}`}>{ESPELHO}</Externa>.
+        </p>
         <p className="ressalva texto-medida mt-6">
           O pacote traz os arquivos atuais, sem histórico de autoria. Ficam fora dele as rotinas de operação, a montagem da newsletter e a arte do certificado do prêmio.
         </p>

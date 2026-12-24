@@ -4,7 +4,7 @@
 -- apenas quem está em exercício hoje. Quem já saiu (suplente que devolveu a
 -- cadeira, titular licenciado, renúncia) mantém o histórico avaliado.
 --
--- Executar via: sqlite3 ~/observasenado-runtime/data/senado.db < migration_v4_legislatura.sql
+-- Executar via: sqlite3 "$SENADO_DB_PATH" < migration_v4_legislatura.sql
 
 ALTER TABLE ranking_snapshots ADD COLUMN em_exercicio INTEGER DEFAULT 1;
 ALTER TABLE ranking_snapshots ADD COLUMN data_fim_exercicio TEXT;
