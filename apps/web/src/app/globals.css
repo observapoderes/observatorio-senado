@@ -1,0 +1,361 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Identidade: DESIGN.md. Um tema só, claro. */
+:root {
+  color-scheme: light;
+  --papel: #fff;
+  --gelo: #f1f4f8;
+  --azul: #0047bb;
+  --azul-escuro: #00338f;
+  --azul-lavado: #e6eefb;
+  --tinta: #0b1220;
+  --tinta-2: #445062;
+  --tinta-3: #5f6b7c;
+  --contorno: #7d8a9c;
+  --linha: #c9d1dc;
+  --brasil: #d40058;
+  --voto-sim: #007a5e;
+  --voto-nao: #e8590c;
+  --voto-nao-texto: #b23c00;
+  --voto-abstencao: #2b3442;
+  --ids-1: #8fb3f1;
+  --ids-2: #5f92ea;
+  --ids-3: #2f6ad6;
+  --ids-4: #0047bb;
+  --ids-5: #062a6e;
+  /* Curva de saída de todo movimento (DESIGN.md, seção 4): começa rápido e assenta. */
+  --saida: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Provisórios: nomes antigos usados por páginas ainda não refeitas. */
+  --bg: var(--papel);
+  --surface: var(--papel);
+  --border: var(--linha);
+  --ink: var(--tinta);
+  --muted: var(--tinta-2);
+  --primary: var(--azul);
+  --accent: var(--azul);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 25px;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--tinta);
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: 0;
+}
+
+a {
+  color: var(--azul);
+}
+a:hover {
+  color: var(--azul-escuro);
+}
+
+code, kbd, pre, samp {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+
+/* Foco visível em tudo; sobre o tapete azul o contorno é branco. */
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+.tapete :focus-visible,
+.sobre-foto :focus-visible {
+  outline-color: #fff;
+}
+/* No plenário quem marca o foco é o contorno do próprio raio, não o retângulo em volta dele. */
+.plenario-uf:focus-visible {
+  outline: none;
+}
+::selection {
+  background: var(--azul);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after, ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Escala tipográfica (DESIGN.md seção 3). Tamanho de celular abaixo de 640 px. */
+@layer components {
+  .titulo-pagina {
+    font-size: 56px; line-height: 54px; letter-spacing: -0.01em;
+    font-stretch: 76%; font-weight: 700; text-wrap: balance; max-width: 18ch;
+  }
+  .titulo-secao { font-size: 28px; line-height: 32px; font-stretch: 80%; font-weight: 700; }
+  .titulo-bloco { font-size: 18px; line-height: 24px; font-stretch: 88%; font-weight: 700; }
+  .abertura { font-size: 20px; line-height: 30px; font-stretch: 100%; font-weight: 400; }
+  .corpo { font-size: 16px; line-height: 25px; font-stretch: 100%; font-weight: 400; }
+  .tabela { font-size: 14px; line-height: 20px; font-stretch: 88%; font-weight: 400; }
+  .apoio { font-size: 13px; line-height: 18px; font-stretch: 100%; font-weight: 400; }
+  .legenda { font-size: 12px; line-height: 16px; font-stretch: 100%; font-weight: 500; color: var(--tinta-3); }
+  .numero-destaque {
+    font-size: 40px; line-height: 40px; font-stretch: 76%; font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 639.98px) {
+    .titulo-pagina { font-size: 36px; line-height: 37px; }
+    .titulo-secao { font-size: 24px; line-height: 28px; }
+    .abertura { font-size: 18px; line-height: 27px; }
+    .numero-destaque { font-size: 32px; line-height: 32px; }
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .texto-medida { max-width: 68ch; }
+
+  /* Seção: fio de 1 px em tinta e o título logo abaixo. */
+  .secao { border-top: 1px solid var(--tinta); padding-top: 8px; margin-top: 72px; }
+  @media (max-width: 639.98px) { .secao { margin-top: 48px; } }
+
+  /* Ligação */
+  .ligacao {
+    color: var(--azul); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 3px; transition: color 120ms;
+  }
+  .ligacao:hover, .ligacao:active { color: var(--azul-escuro); text-decoration-thickness: 2px; }
+  .ligacao-sutil { color: inherit; text-decoration: none; }
+  .ligacao-sutil:hover { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Botão */
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 18px; border-radius: 2px; font-size: 16px; font-weight: 600;
+    line-height: 20px; text-decoration: none; cursor: pointer;
+    transition: background-color 120ms, border-color 120ms, color 120ms, transform 140ms var(--saida);
+  }
+  /* Clique: encolhe e escurece em 80 ms ao pressionar; ao soltar, volta em 140 ms (a cor, em 120 ms). */
+  .botao:active { transform: scale(0.97); transition-duration: 80ms; }
+  .botao-principal { background: var(--azul); color: #fff; border: 1px solid var(--azul); }
+  .botao-principal:hover, .botao-principal:active { background: var(--azul-escuro); border-color: var(--azul-escuro); color: #fff; }
+  .botao-secundario { background: #fff; color: var(--tinta); border: 1px solid var(--tinta); }
+  .botao-secundario:hover, .botao-secundario:active { background: var(--azul-lavado); color: var(--tinta); }
+  .botao-perigo { background: #fff; color: var(--brasil); border: 1px solid var(--brasil); }
+  .botao-perigo:hover, .botao-perigo:active { background: #fff; color: var(--brasil); text-decoration: underline; }
+  .botao:disabled, .botao[aria-disabled='true'] {
+    background: var(--gelo); color: var(--tinta-3); border-color: var(--gelo); cursor: not-allowed; transform: none;
+  }
+
+  /* Campo */
+  .campo-rotulo { display: block; font-size: 13px; line-height: 18px; font-weight: 600; margin-bottom: 4px; }
+  .campo-controle {
+    display: block; width: 100%; min-height: 44px; padding: 8px 12px; background: #fff; color: var(--tinta);
+    border: 1px solid var(--contorno); border-radius: 2px; font-size: 16px; line-height: 24px;
+  }
+  textarea.campo-controle { min-height: 120px; }
+  .campo-controle[aria-invalid='true'] { border: 2px solid var(--brasil); padding: 7px 11px; }
+  .campo-ajuda { font-size: 13px; line-height: 18px; color: var(--tinta-2); margin-top: 4px; }
+  .campo-erro { font-size: 13px; line-height: 18px; color: var(--brasil); margin-top: 4px; }
+
+  /* Aviso e etiqueta */
+  .aviso { background: var(--gelo); padding: 16px; }
+  .aviso > :first-child { margin-top: 0; }
+  .aviso > :last-child { margin-bottom: 0; }
+  .ressalva { border-top: 1px solid var(--linha); padding-top: 8px; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+  .etiqueta {
+    display: inline-block; font-size: 12px; line-height: 16px; font-weight: 500; padding: 1px 6px;
+    border: 1px solid var(--contorno); border-radius: 2px; color: var(--tinta-2); white-space: nowrap;
+  }
+
+  /* Tabela: sem caixa, sem zebra. Cabeçalho com fio de 2 px, linhas de 44 px no mínimo. */
+  .tabela-rolagem { overflow-x: auto; }
+  .tabela-dados { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; font-stretch: 88%; }
+  .tabela-dados caption { text-align: left; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--tinta-3); padding-bottom: 8px; caption-side: bottom; padding-top: 8px; }
+  .tabela-dados th {
+    text-align: left; font-weight: 600; padding: 10px 12px; border-bottom: 2px solid var(--tinta); white-space: nowrap;
+    background: #fff;
+  }
+  .tabela-dados td { padding: 10px 12px; border-bottom: 1px solid var(--linha); height: 44px; vertical-align: middle; }
+  .tabela-dados tbody tr:hover { background: var(--azul-lavado); }
+  .tabela-dados tbody th { font-weight: 600; border-bottom: 1px solid var(--linha); white-space: normal; }
+  .tabela-dados .num, .tabela-dados th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tabela-dados .prende { position: sticky; left: 0; background: #fff; z-index: 1; }
+  .tabela-dados tbody tr:hover .prende { background: var(--azul-lavado); }
+
+  /* Barra de nota e placar */
+  .trilho { background: var(--gelo); height: 12px; width: 100%; }
+  .trilho > span { display: block; height: 100%; }
+
+  /* Abas */
+  .abas { position: relative; display: flex; border-bottom: 1px solid var(--tinta); gap: 4px; overflow-x: auto; }
+  .aba {
+    position: relative; min-height: 44px; padding: 0 12px; background: transparent; border: 0; cursor: pointer;
+    font-size: 15px; font-stretch: 88%; font-weight: 500; color: var(--tinta-2); white-space: nowrap;
+  }
+  .aba:hover { color: var(--tinta); }
+  .aba[aria-selected='true'], .aba[aria-current='page'] { color: var(--tinta); font-weight: 650; }
+  a.aba { display: inline-flex; align-items: center; text-decoration: none; }
+  .aba[aria-selected='true']::after, .aba[aria-current='page']::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--azul);
+  }
+
+  /* Plenário */
+  .plenario-uf { cursor: pointer; outline: none; }
+  .plenario-uf .alvo { fill: var(--azul-lavado); fill-opacity: 0; stroke: transparent; stroke-width: 3; transition: fill-opacity 120ms, stroke 120ms; }
+  .plenario-uf:hover .alvo { fill-opacity: 0.6; }
+  .plenario-uf:focus-visible .alvo { stroke: var(--azul); }
+
+  /* Cabeçalho, menu e rodapé */
+  .tapete { background: var(--azul); color: #fff; }
+  .tapete a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .tapete a:hover { color: #fff; text-decoration-thickness: 2px; }
+  .tapete h2 { color: #fff; }
+
+  /* Abertura sobre foto: sai da moldura e vai de borda a borda. */
+  .sobre-foto { width: 100cqw; margin: -2rem calc(50% - 50cqw) 2.5rem; }
+  .sobre-foto :is(.titulo-pagina, .abertura, .legenda, p) { color: #fff; }
+  @media (min-width: 640px) { .sobre-foto { margin-top: -3rem; margin-bottom: 3rem; } }
+  /* Crédito da foto: pequeno, no canto, com 24 px de área de toque. */
+  .credito-foto {
+    position: absolute; right: 0; bottom: 0; padding: 6px 8px;
+    font-size: 10px; line-height: 12px; font-weight: 400; color: rgb(255 255 255 / .92); text-decoration: none;
+    background: rgb(11 18 32 / .4);
+  }
+  .credito-foto:hover { color: #fff; text-decoration: underline; }
+  .sobre-foto.sobre-foto-caixa { width: auto; margin: 0; }
+
+  /* Aviso de novidade: diálogo nativo, borda de 1 px tinta, sem sombra. No celular, encostado embaixo. */
+  .aviso-novo {
+    padding: 0; border: 1px solid var(--tinta); border-radius: 0; background: #fff; color: var(--tinta);
+    width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+  }
+  .aviso-novo::backdrop { background: rgb(11 18 32 / 0.6); }
+  @media (max-width: 639.98px) {
+    .aviso-novo { width: 100%; max-width: 100%; margin: auto 0 0; border-width: 1px 0 0; }
+  }
+}
+
+/*
+ * Movimento (DESIGN.md, seção 4). Só `transform` e `opacity`. Toda animação parte do estado final: sem script, ou
+ * com movimento reduzido (a regra de `prefers-reduced-motion`, no alto, desliga animação e transição), a página
+ * aparece pronta. Nada repete: cada uma roda uma vez, quando o elemento aparece.
+ */
+@keyframes sobe { from { transform: translateY(8px); } }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes raio-sai { from { opacity: 0; transform: scale(0.55); } }
+@keyframes nome-entra { from { opacity: 0; transform: translateX(-24px); } }
+@keyframes cadeira-enche { from { opacity: 0; } }
+@keyframes cadeira-esvazia { from { opacity: 1; } }
+@keyframes veu-entra { from { opacity: 0; } }
+
+/*
+ * Abertura de página (`app/template.tsx` põe `.abre` em volta do conteúdo a cada navegação). Até três grupos, 240 ms
+ * cada, 50 ms entre eles: termina em 340 ms. Página de raiz única marca a raiz com `.grupos` e os filhos dela contam.
+ * O texto só sobe 8 px, sem mudar de opacidade: o maior texto da primeira tela pode ser qualquer parágrafo e não
+ * começa invisível. Com foto na abertura, a foto fica parada, o texto sobre ela sobe e só o que vem abaixo da foto
+ * entra também com opacidade.
+ */
+:is(.abre, .abre > .grupos) > * { animation: sobe 240ms var(--saida) backwards; }
+/* Segundo grupo: já há um bloco antes. Terceiro em diante: já há dois. Marcas do React e dados não contam. */
+:is(.abre, .abre > .grupos) > :not(template, script) ~ * { animation-delay: 50ms; }
+:is(.abre, .abre > .grupos) > :not(template, script) ~ :not(template, script) ~ * { animation-delay: 100ms; }
+:is(.abre, .abre > .grupos) > .sobre-foto ~ * { animation-name: entra; }
+:is(.abre, .abre > .grupos) > :is(.sobre-foto, .grupos, dialog) { animation: none; }
+:is(.abre, .abre > .grupos) > .sobre-foto > .sobre-foto-miolo { animation: sobe 240ms var(--saida) backwards; }
+
+/*
+ * A marca que se monta (`components/marca`). Os 27 raios saem do centro em sequência, 20 ms entre um e o seguinte,
+ * 160 ms cada: o círculo fecha em 680 ms. O nome entra aos 660 ms e leva 220 ms: 880 ms ao todo.
+ * A origem é o centro do símbolo (120,120 no quadro), então o raio cresce para fora sem girar nem inclinar.
+ */
+.marca-raio { transform-box: view-box; transform-origin: 120px 120px; }
+.marca-monta .marca-raio { animation: raio-sai 160ms var(--saida) backwards; animation-delay: calc(var(--i) * 20ms); }
+.marca-monta .marca-nome { animation: nome-entra 220ms var(--saida) 660ms backwards; }
+
+/*
+ * As 81 cadeiras da página inicial se preenchem uma vez, na ordem e no ritmo da marca: 20 ms entre raios, 40 ms
+ * entre fileiras (de dentro para fora), 120 ms cada cadeira: 720 ms ao todo. Antes disso (`.plenario-espera`) a
+ * cadeira ocupada aparece vazia. O contorno provisório fica sob a cor e, pronto, é invisível.
+ */
+.cadeira-contorno { opacity: 0; }
+/* Só em tela: impressa, a página sai com as cadeiras já preenchidas. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .plenario-espera .cadeira-cheia { opacity: 0; }
+  .plenario-espera .cadeira-contorno { opacity: 1; }
+  .plenario-anima :is(.cadeira-cheia, .cadeira-contorno) {
+    animation: cadeira-enche 120ms var(--saida) backwards;
+    animation-delay: calc(var(--i) * 20ms + var(--f) * 40ms);
+  }
+  .plenario-anima .cadeira-contorno { animation-name: cadeira-esvazia; }
+}
+
+/* Abas: um traço só, que desliza até a aba ativa em 180 ms. Sem medida (sem script), vale o traço fixo da aba. */
+.aba-traco {
+  position: absolute; left: 0; bottom: 0; width: 1px; height: 4px; background: var(--azul); pointer-events: none;
+  transform-origin: left center; transition: transform 180ms var(--saida);
+}
+.abas[data-traco] .aba::after { content: none; }
+
+/* Aviso de novidade: abre como painel, em 160 ms. */
+.aviso-novo[open] { animation: entra 160ms var(--saida); }
+.aviso-novo[open]::backdrop { animation: veu-entra 160ms linear; }
+
+/* Classes antigas, ainda usadas por páginas não refeitas. Provisórias. */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.nota {
+  background: var(--gelo);
+  padding: 1rem;
+}
+.divider-rule {
+  border: 0;
+  border-top: 1px solid var(--linha);
+  margin: 0;
+}
+.ids-excellent, .ids-good, .ids-average, .ids-below, .ids-poor { color: var(--tinta); }
+.card {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  padding: 1.5rem;
+}
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1.5px solid var(--azul);
+  color: var(--azul);
+  font-weight: 700;
+  border-radius: 50%;
+}
+.prose-institucional {
+  --tw-prose-body: var(--tinta);
+  --tw-prose-headings: var(--tinta);
+  --tw-prose-lead: var(--tinta-2);
+  --tw-prose-links: var(--azul);
+  --tw-prose-bold: var(--tinta);
+  --tw-prose-bullets: var(--contorno);
+  --tw-prose-hr: var(--linha);
+  --tw-prose-quotes: var(--tinta);
+  --tw-prose-quote-borders: var(--linha);
+  --tw-prose-th-borders: var(--tinta);
+  --tw-prose-td-borders: var(--linha);
+}

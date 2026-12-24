@@ -1,0 +1,2996 @@
+{
+  "coletadoEm": "2026-10-29T14:54:17.715Z",
+  "dataCorte": "2026-10-29",
+  "senadores": 107,
+  "projetosUnicos": 13915,
+  "elegiveis": 82,
+  "normativasPorEtapa": {
+    "sem_avanco": 5942,
+    "instrucao": 808,
+    "aprovado_senado": 0,
+    "camara": 381,
+    "sancao": 4,
+    "norma": 400
+  },
+  "notaContagens": "Contagens de autoria: o mesmo projeto pode ter vários coautores. Etapas exclusivas dentro de cada autoria.",
+  "sensibilidade": [
+    {
+      "cenario": "linear_K12",
+      "spearman": 1,
+      "maiorDeslocamento": 0,
+      "deslocamentoMedio": 0,
+      "mantidosNoTop10": 10
+    },
+    {
+      "cenario": "mais_peso_norma",
+      "spearman": 0.9678,
+      "maiorDeslocamento": 29,
+      "deslocamentoMedio": 5.44,
+      "mantidosNoTop10": 10
+    },
+    {
+      "cenario": "mais_peso_intermediario",
+      "spearman": 0.9915,
+      "maiorDeslocamento": 17,
+      "deslocamentoMedio": 2.77,
+      "mantidosNoTop10": 8
+    },
+    {
+      "cenario": "linear_K6",
+      "spearman": 0.9839,
+      "maiorDeslocamento": 23,
+      "deslocamentoMedio": 3.12,
+      "mantidosNoTop10": 10
+    },
+    {
+      "cenario": "linear_K24",
+      "spearman": 0.9881,
+      "maiorDeslocamento": 19,
+      "deslocamentoMedio": 2.95,
+      "mantidosNoTop10": 9
+    },
+    {
+      "cenario": "tipos_iguais",
+      "spearman": 0.9571,
+      "maiorDeslocamento": 29,
+      "deslocamentoMedio": 6.95,
+      "mantidosNoTop10": 7
+    }
+  ],
+  "sensibilidadeElegiveis": [
+    {
+      "cenario": "linear_K12",
+      "spearman": 1,
+      "maiorDeslocamento": 0,
+      "deslocamentoMedio": 0,
+      "mantidosNoTop10": 10
+    },
+    {
+      "cenario": "mais_peso_norma",
+      "spearman": 0.9591,
+      "maiorDeslocamento": 25,
+      "deslocamentoMedio": 4.78,
+      "mantidosNoTop10": 7
+    },
+    {
+      "cenario": "mais_peso_intermediario",
+      "spearman": 0.9899,
+      "maiorDeslocamento": 12,
+      "deslocamentoMedio": 2.44,
+      "mantidosNoTop10": 10
+    },
+    {
+      "cenario": "linear_K6",
+      "spearman": 0.9989,
+      "maiorDeslocamento": 5,
+      "deslocamentoMedio": 0.56,
+      "mantidosNoTop10": 10
+    },
+    {
+      "cenario": "linear_K24",
+      "spearman": 0.9979,
+      "maiorDeslocamento": 9,
+      "deslocamentoMedio": 0.85,
+      "mantidosNoTop10": 9
+    },
+    {
+      "cenario": "tipos_iguais",
+      "spearman": 0.9496,
+      "maiorDeslocamento": 23,
+      "deslocamentoMedio": 6,
+      "mantidosNoTop10": 8
+    }
+  ],
+  "resumos": [
+    {
+      "codigo": "22",
+      "elegivel": true,
+      "autoriasTotal": 635,
+      "autoriasAprovadas": 24,
+      "produtividadePonderada": 491.2999999999953,
+      "efetividadePonderada": 142.60000000000002,
+      "efetividadeBase": 1133.9999999999998,
+      "tramitacao": {
+        "normativas": 120,
+        "porEtapa": {
+          "sem_avanco": 84,
+          "instrucao": 12,
+          "aprovado_senado": 0,
+          "camara": 11,
+          "sancao": 0,
+          "norma": 13
+        },
+        "pontosPonderados": 142.60000000000002,
+        "pesoTotal": 283.49999999999994,
+        "pesoQuadradoTotal": 748.9500000000002,
+        "proporcao": 0.12574955908289245,
+        "amostraEfetiva": 107.31323853394747,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "35",
+      "elegivel": true,
+      "autoriasTotal": 161,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 175.20000000000016,
+      "efetividadePonderada": 42,
+      "efetividadeBase": 584,
+      "tramitacao": {
+        "normativas": 89,
+        "porEtapa": {
+          "sem_avanco": 78,
+          "instrucao": 5,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 42,
+        "pesoTotal": 146,
+        "pesoQuadradoTotal": 256.5,
+        "proporcao": 0.07191780821917808,
+        "amostraEfetiva": 83.10331384015595,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "70",
+      "elegivel": true,
+      "autoriasTotal": 152,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 107.4000000000001,
+      "efetividadePonderada": 18.5,
+      "efetividadeBase": 228.8,
+      "tramitacao": {
+        "normativas": 27,
+        "porEtapa": {
+          "sem_avanco": 20,
+          "instrucao": 5,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 18.5,
+        "pesoTotal": 57.2,
+        "pesoQuadradoTotal": 139.44,
+        "proporcao": 0.08085664335664336,
+        "amostraEfetiva": 23.464142283419392,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "285",
+      "elegivel": true,
+      "autoriasTotal": 216,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 253.00000000000043,
+      "efetividadePonderada": 48.5,
+      "efetividadeBase": 791.6,
+      "tramitacao": {
+        "normativas": 80,
+        "porEtapa": {
+          "sem_avanco": 70,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 48.5,
+        "pesoTotal": 197.9,
+        "pesoQuadradoTotal": 534.63,
+        "proporcao": 0.06126831733198585,
+        "amostraEfetiva": 73.25516712492752,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "345",
+      "elegivel": true,
+      "autoriasTotal": 581,
+      "autoriasAprovadas": 25,
+      "produtividadePonderada": 440.29999999999677,
+      "efetividadePonderada": 144.5,
+      "efetividadeBase": 1016.3999999999999,
+      "tramitacao": {
+        "normativas": 117,
+        "porEtapa": {
+          "sem_avanco": 77,
+          "instrucao": 15,
+          "aprovado_senado": 0,
+          "camara": 14,
+          "sancao": 0,
+          "norma": 11
+        },
+        "pontosPonderados": 144.5,
+        "pesoTotal": 254.09999999999997,
+        "pesoQuadradoTotal": 624.5699999999999,
+        "proporcao": 0.1421684376229831,
+        "amostraEfetiva": 103.37802007781352,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "453",
+      "elegivel": false,
+      "autoriasTotal": 9,
+      "autoriasAprovadas": 1,
+      "produtividadePonderada": 9.4,
+      "efetividadePonderada": 4,
+      "efetividadeBase": 28,
+      "tramitacao": {
+        "normativas": 3,
+        "porEtapa": {
+          "sem_avanco": 2,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 4,
+        "pesoTotal": 7,
+        "pesoQuadradoTotal": 19,
+        "proporcao": 0.14285714285714285,
+        "amostraEfetiva": 2.5789473684210527,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "470",
+      "elegivel": true,
+      "autoriasTotal": 350,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 340.59999999999917,
+      "efetividadePonderada": 83.5,
+      "efetividadeBase": 952.8,
+      "tramitacao": {
+        "normativas": 95,
+        "porEtapa": {
+          "sem_avanco": 70,
+          "instrucao": 15,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 83.5,
+        "pesoTotal": 238.2,
+        "pesoQuadradoTotal": 654.44,
+        "proporcao": 0.08763643996641478,
+        "amostraEfetiva": 86.69891815903672,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "475",
+      "elegivel": true,
+      "autoriasTotal": 447,
+      "autoriasAprovadas": 13,
+      "produtividadePonderada": 377.299999999998,
+      "efetividadePonderada": 98,
+      "efetividadeBase": 946.8,
+      "tramitacao": {
+        "normativas": 98,
+        "porEtapa": {
+          "sem_avanco": 74,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 7,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 98,
+        "pesoTotal": 236.7,
+        "pesoQuadradoTotal": 628.19,
+        "proporcao": 0.10350654837346852,
+        "amostraEfetiva": 89.18780942071665,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "581",
+      "elegivel": true,
+      "autoriasTotal": 153,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 86.10000000000002,
+      "efetividadePonderada": 39.5,
+      "efetividadeBase": 122,
+      "tramitacao": {
+        "normativas": 17,
+        "porEtapa": {
+          "sem_avanco": 6,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 39.5,
+        "pesoTotal": 30.5,
+        "pesoQuadradoTotal": 63.25,
+        "proporcao": 0.3237704918032787,
+        "amostraEfetiva": 14.707509881422926,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "631",
+      "elegivel": true,
+      "autoriasTotal": 455,
+      "autoriasAprovadas": 9,
+      "produtividadePonderada": 424.59999999999735,
+      "efetividadePonderada": 70.7,
+      "efetividadeBase": 1190.7999999999997,
+      "tramitacao": {
+        "normativas": 142,
+        "porEtapa": {
+          "sem_avanco": 120,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 70.7,
+        "pesoTotal": 297.69999999999993,
+        "pesoQuadradoTotal": 714.5900000000001,
+        "proporcao": 0.05937185085656703,
+        "amostraEfetiva": 124.02257238416428,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "739",
+      "elegivel": true,
+      "autoriasTotal": 298,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 342.29999999999933,
+      "efetividadePonderada": 56.4,
+      "efetividadeBase": 1103.6,
+      "tramitacao": {
+        "normativas": 135,
+        "porEtapa": {
+          "sem_avanco": 110,
+          "instrucao": 19,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 56.4,
+        "pesoTotal": 275.9,
+        "pesoQuadradoTotal": 639.3300000000002,
+        "proporcao": 0.051105472997462854,
+        "amostraEfetiva": 119.06341013248239,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "742",
+      "elegivel": true,
+      "autoriasTotal": 146,
+      "autoriasAprovadas": 1,
+      "produtividadePonderada": 129.2000000000002,
+      "efetividadePonderada": 19,
+      "efetividadeBase": 340,
+      "tramitacao": {
+        "normativas": 36,
+        "porEtapa": {
+          "sem_avanco": 27,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 19,
+        "pesoTotal": 85,
+        "pesoQuadradoTotal": 221.5,
+        "proporcao": 0.05588235294117647,
+        "amostraEfetiva": 32.61851015801354,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "825",
+      "elegivel": true,
+      "autoriasTotal": 627,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 428.299999999996,
+      "efetividadePonderada": 78,
+      "efetividadeBase": 880,
+      "tramitacao": {
+        "normativas": 112,
+        "porEtapa": {
+          "sem_avanco": 91,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 78,
+        "pesoTotal": 220,
+        "pesoQuadradoTotal": 496,
+        "proporcao": 0.08863636363636364,
+        "amostraEfetiva": 97.58064516129032,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "1173",
+      "elegivel": true,
+      "autoriasTotal": 347,
+      "autoriasAprovadas": 13,
+      "produtividadePonderada": 285.0000000000004,
+      "efetividadePonderada": 80.8,
+      "efetividadeBase": 711.9999999999999,
+      "tramitacao": {
+        "normativas": 83,
+        "porEtapa": {
+          "sem_avanco": 65,
+          "instrucao": 5,
+          "aprovado_senado": 0,
+          "camara": 7,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 80.8,
+        "pesoTotal": 177.99999999999997,
+        "pesoQuadradoTotal": 433.2,
+        "proporcao": 0.11348314606741575,
+        "amostraEfetiva": 73.13942751615879,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "1186",
+      "elegivel": true,
+      "autoriasTotal": 405,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 402.69999999999817,
+      "efetividadePonderada": 76.4,
+      "efetividadeBase": 1129.9999999999998,
+      "tramitacao": {
+        "normativas": 113,
+        "porEtapa": {
+          "sem_avanco": 98,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 76.4,
+        "pesoTotal": 282.49999999999994,
+        "pesoQuadradoTotal": 774.1500000000001,
+        "proporcao": 0.06761061946902656,
+        "amostraEfetiva": 103.08887166569781,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "3777",
+      "elegivel": true,
+      "autoriasTotal": 271,
+      "autoriasAprovadas": 9,
+      "produtividadePonderada": 297.89999999999975,
+      "efetividadePonderada": 76.5,
+      "efetividadeBase": 900.4000000000001,
+      "tramitacao": {
+        "normativas": 90,
+        "porEtapa": {
+          "sem_avanco": 71,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 76.5,
+        "pesoTotal": 225.10000000000002,
+        "pesoQuadradoTotal": 612.5699999999999,
+        "proporcao": 0.08496223900488671,
+        "amostraEfetiva": 82.71709355665477,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "3806",
+      "elegivel": true,
+      "autoriasTotal": 546,
+      "autoriasAprovadas": 14,
+      "produtividadePonderada": 491.7999999999965,
+      "efetividadePonderada": 90.7,
+      "efetividadeBase": 1304.3999999999999,
+      "tramitacao": {
+        "normativas": 136,
+        "porEtapa": {
+          "sem_avanco": 114,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 1,
+          "norma": 7
+        },
+        "pontosPonderados": 90.7,
+        "pesoTotal": 326.09999999999997,
+        "pesoQuadradoTotal": 864.2700000000002,
+        "proporcao": 0.06953388531125422,
+        "amostraEfetiva": 123.04165364990102,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "3830",
+      "elegivel": true,
+      "autoriasTotal": 98,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 82.19999999999996,
+      "efetividadePonderada": 51.3,
+      "efetividadeBase": 202.8,
+      "tramitacao": {
+        "normativas": 20,
+        "porEtapa": {
+          "sem_avanco": 10,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 51.3,
+        "pesoTotal": 50.7,
+        "pesoQuadradoTotal": 138.69,
+        "proporcao": 0.25295857988165676,
+        "amostraEfetiva": 18.534068786502274,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4531",
+      "elegivel": true,
+      "autoriasTotal": 224,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 239.6000000000004,
+      "efetividadePonderada": 54,
+      "efetividadeBase": 723.9999999999998,
+      "tramitacao": {
+        "normativas": 79,
+        "porEtapa": {
+          "sem_avanco": 61,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 54,
+        "pesoTotal": 180.99999999999994,
+        "pesoQuadradoTotal": 462.7,
+        "proporcao": 0.07458563535911604,
+        "amostraEfetiva": 70.80397665874212,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4545",
+      "elegivel": false,
+      "autoriasTotal": 3,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 1.2000000000000002,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 0,
+      "tramitacao": {
+        "normativas": 0,
+        "porEtapa": {
+          "sem_avanco": 0,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 0,
+        "pesoQuadradoTotal": 0,
+        "proporcao": 0,
+        "amostraEfetiva": 0,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4560",
+      "elegivel": true,
+      "autoriasTotal": 232,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 221.20000000000047,
+      "efetividadePonderada": 65.5,
+      "efetividadeBase": 636,
+      "tramitacao": {
+        "normativas": 77,
+        "porEtapa": {
+          "sem_avanco": 56,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 8,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 65.5,
+        "pesoTotal": 159,
+        "pesoQuadradoTotal": 375,
+        "proporcao": 0.1029874213836478,
+        "amostraEfetiva": 67.416,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4605",
+      "elegivel": false,
+      "autoriasTotal": 7,
+      "autoriasAprovadas": 4,
+      "produtividadePonderada": 12,
+      "efetividadePonderada": 21,
+      "efetividadeBase": 48,
+      "tramitacao": {
+        "normativas": 7,
+        "porEtapa": {
+          "sem_avanco": 2,
+          "instrucao": 1,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 21,
+        "pesoTotal": 12,
+        "pesoQuadradoTotal": 22.5,
+        "proporcao": 0.4375,
+        "amostraEfetiva": 6.4,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4639",
+      "elegivel": true,
+      "autoriasTotal": 257,
+      "autoriasAprovadas": 4,
+      "produtividadePonderada": 162.60000000000076,
+      "efetividadePonderada": 41.5,
+      "efetividadeBase": 284,
+      "tramitacao": {
+        "normativas": 33,
+        "porEtapa": {
+          "sem_avanco": 23,
+          "instrucao": 6,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 41.5,
+        "pesoTotal": 71,
+        "pesoQuadradoTotal": 173,
+        "proporcao": 0.14612676056338028,
+        "amostraEfetiva": 29.13872832369942,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4642",
+      "elegivel": true,
+      "autoriasTotal": 400,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 281.20000000000084,
+      "efetividadePonderada": 99.5,
+      "efetividadeBase": 571.6,
+      "tramitacao": {
+        "normativas": 57,
+        "porEtapa": {
+          "sem_avanco": 38,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 99.5,
+        "pesoTotal": 142.9,
+        "pesoQuadradoTotal": 386.63,
+        "proporcao": 0.17407277816655004,
+        "amostraEfetiva": 52.816413625429995,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4694",
+      "elegivel": true,
+      "autoriasTotal": 285,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 263.1000000000005,
+      "efetividadePonderada": 43.4,
+      "efetividadeBase": 713.1999999999998,
+      "tramitacao": {
+        "normativas": 77,
+        "porEtapa": {
+          "sem_avanco": 65,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 43.4,
+        "pesoTotal": 178.29999999999995,
+        "pesoQuadradoTotal": 465.90999999999997,
+        "proporcao": 0.0608524957936063,
+        "amostraEfetiva": 68.23397222639562,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4770",
+      "elegivel": true,
+      "autoriasTotal": 814,
+      "autoriasAprovadas": 14,
+      "produtividadePonderada": 676.999999999993,
+      "efetividadePonderada": 113.5,
+      "efetividadeBase": 1668.7999999999997,
+      "tramitacao": {
+        "normativas": 175,
+        "porEtapa": {
+          "sem_avanco": 148,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 113.5,
+        "pesoTotal": 417.19999999999993,
+        "pesoQuadradoTotal": 1101.1400000000003,
+        "proporcao": 0.06801294343240653,
+        "amostraEfetiva": 158.06876509798926,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4811",
+      "elegivel": true,
+      "autoriasTotal": 359,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 318.4999999999999,
+      "efetividadePonderada": 57.4,
+      "efetividadeBase": 840.4000000000001,
+      "tramitacao": {
+        "normativas": 91,
+        "porEtapa": {
+          "sem_avanco": 76,
+          "instrucao": 5,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 57.4,
+        "pesoTotal": 210.10000000000002,
+        "pesoQuadradoTotal": 540.5699999999999,
+        "proporcao": 0.06830080913850546,
+        "amostraEfetiva": 81.65826812438725,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4979",
+      "elegivel": false,
+      "autoriasTotal": 9,
+      "autoriasAprovadas": 1,
+      "produtividadePonderada": 9.600000000000001,
+      "efetividadePonderada": 4.5,
+      "efetividadeBase": 30,
+      "tramitacao": {
+        "normativas": 4,
+        "porEtapa": {
+          "sem_avanco": 2,
+          "instrucao": 1,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 4.5,
+        "pesoTotal": 7.5,
+        "pesoQuadradoTotal": 15.75,
+        "proporcao": 0.15,
+        "amostraEfetiva": 3.5714285714285716,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "4994",
+      "elegivel": true,
+      "autoriasTotal": 191,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 147.4000000000003,
+      "efetividadePonderada": 49.8,
+      "efetividadeBase": 353.6,
+      "tramitacao": {
+        "normativas": 45,
+        "porEtapa": {
+          "sem_avanco": 33,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 49.8,
+        "pesoTotal": 88.4,
+        "pesoQuadradoTotal": 195.88,
+        "proporcao": 0.14083710407239816,
+        "amostraEfetiva": 39.89462936491731,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5008",
+      "elegivel": true,
+      "autoriasTotal": 569,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 291.20000000000033,
+      "efetividadePonderada": 31.5,
+      "efetividadeBase": 296,
+      "tramitacao": {
+        "normativas": 31,
+        "porEtapa": {
+          "sem_avanco": 22,
+          "instrucao": 7,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 31.5,
+        "pesoTotal": 74,
+        "pesoQuadradoTotal": 193.5,
+        "proporcao": 0.10641891891891891,
+        "amostraEfetiva": 28.299741602067183,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5012",
+      "elegivel": true,
+      "autoriasTotal": 220,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 188.50000000000037,
+      "efetividadePonderada": 78.3,
+      "efetividadeBase": 496.8,
+      "tramitacao": {
+        "normativas": 65,
+        "porEtapa": {
+          "sem_avanco": 46,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 1,
+          "norma": 7
+        },
+        "pontosPonderados": 78.3,
+        "pesoTotal": 124.2,
+        "pesoQuadradoTotal": 263.94,
+        "proporcao": 0.1576086956521739,
+        "amostraEfetiva": 58.44373721300296,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5016",
+      "elegivel": false,
+      "autoriasTotal": 0,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 0,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 0,
+      "tramitacao": {
+        "normativas": 0,
+        "porEtapa": {
+          "sem_avanco": 0,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 0,
+        "pesoQuadradoTotal": 0,
+        "proporcao": 0,
+        "amostraEfetiva": 0,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5070",
+      "elegivel": true,
+      "autoriasTotal": 222,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 261.8000000000003,
+      "efetividadePonderada": 61,
+      "efetividadeBase": 830.8,
+      "tramitacao": {
+        "normativas": 91,
+        "porEtapa": {
+          "sem_avanco": 75,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 61,
+        "pesoTotal": 207.7,
+        "pesoQuadradoTotal": 527.69,
+        "proporcao": 0.07342320654790564,
+        "amostraEfetiva": 81.7511986204021,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5207",
+      "elegivel": false,
+      "autoriasTotal": 13,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 8.400000000000002,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 16,
+      "tramitacao": {
+        "normativas": 2,
+        "porEtapa": {
+          "sem_avanco": 2,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 4,
+        "pesoQuadradoTotal": 10,
+        "proporcao": 0,
+        "amostraEfetiva": 1.6,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5257",
+      "elegivel": false,
+      "autoriasTotal": 0,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 0,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 0,
+      "tramitacao": {
+        "normativas": 0,
+        "porEtapa": {
+          "sem_avanco": 0,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 0,
+        "pesoQuadradoTotal": 0,
+        "proporcao": 0,
+        "amostraEfetiva": 0,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5322",
+      "elegivel": true,
+      "autoriasTotal": 306,
+      "autoriasAprovadas": 12,
+      "produtividadePonderada": 287.50000000000034,
+      "efetividadePonderada": 76.5,
+      "efetividadeBase": 822,
+      "tramitacao": {
+        "normativas": 102,
+        "porEtapa": {
+          "sem_avanco": 75,
+          "instrucao": 15,
+          "aprovado_senado": 0,
+          "camara": 7,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 76.5,
+        "pesoTotal": 205.5,
+        "pesoQuadradoTotal": 472.25,
+        "proporcao": 0.09306569343065693,
+        "amostraEfetiva": 89.42350449973532,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5352",
+      "elegivel": true,
+      "autoriasTotal": 338,
+      "autoriasAprovadas": 14,
+      "produtividadePonderada": 283.10000000000014,
+      "efetividadePonderada": 68,
+      "efetividadeBase": 746,
+      "tramitacao": {
+        "normativas": 105,
+        "porEtapa": {
+          "sem_avanco": 84,
+          "instrucao": 7,
+          "aprovado_senado": 0,
+          "camara": 11,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 68,
+        "pesoTotal": 186.5,
+        "pesoQuadradoTotal": 372.75,
+        "proporcao": 0.09115281501340483,
+        "amostraEfetiva": 93.31254191817573,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5376",
+      "elegivel": true,
+      "autoriasTotal": 536,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 370.59999999999843,
+      "efetividadePonderada": 74.5,
+      "efetividadeBase": 730,
+      "tramitacao": {
+        "normativas": 81,
+        "porEtapa": {
+          "sem_avanco": 57,
+          "instrucao": 14,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 74.5,
+        "pesoTotal": 182.5,
+        "pesoQuadradoTotal": 461.75,
+        "proporcao": 0.10205479452054794,
+        "amostraEfetiva": 72.1304818624797,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5385",
+      "elegivel": true,
+      "autoriasTotal": 174,
+      "autoriasAprovadas": 4,
+      "produtividadePonderada": 123.30000000000032,
+      "efetividadePonderada": 26.5,
+      "efetividadeBase": 256,
+      "tramitacao": {
+        "normativas": 26,
+        "porEtapa": {
+          "sem_avanco": 20,
+          "instrucao": 2,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 1,
+          "norma": 2
+        },
+        "pontosPonderados": 26.5,
+        "pesoTotal": 64,
+        "pesoQuadradoTotal": 172,
+        "proporcao": 0.103515625,
+        "amostraEfetiva": 23.813953488372093,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5386",
+      "elegivel": true,
+      "autoriasTotal": 544,
+      "autoriasAprovadas": 9,
+      "produtividadePonderada": 387.1999999999967,
+      "efetividadePonderada": 74.3,
+      "efetividadeBase": 815.5999999999999,
+      "tramitacao": {
+        "normativas": 89,
+        "porEtapa": {
+          "sem_avanco": 68,
+          "instrucao": 12,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 7
+        },
+        "pontosPonderados": 74.3,
+        "pesoTotal": 203.89999999999998,
+        "pesoQuadradoTotal": 526.1300000000001,
+        "proporcao": 0.09109857773418344,
+        "amostraEfetiva": 79.02079334004901,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5411",
+      "elegivel": true,
+      "autoriasTotal": 452,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 319.89999999999816,
+      "efetividadePonderada": 60.3,
+      "efetividadeBase": 665.1999999999998,
+      "tramitacao": {
+        "normativas": 71,
+        "porEtapa": {
+          "sem_avanco": 55,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 60.3,
+        "pesoTotal": 166.29999999999995,
+        "pesoQuadradoTotal": 432.01,
+        "proporcao": 0.09064942874323514,
+        "amostraEfetiva": 64.01631906668824,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5422",
+      "elegivel": true,
+      "autoriasTotal": 298,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 318.39999999999924,
+      "efetividadePonderada": 52.2,
+      "efetividadeBase": 942.7999999999998,
+      "tramitacao": {
+        "normativas": 95,
+        "porEtapa": {
+          "sem_avanco": 84,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 52.2,
+        "pesoTotal": 235.69999999999996,
+        "pesoQuadradoTotal": 644.5900000000001,
+        "proporcao": 0.0553669919389054,
+        "amostraEfetiva": 86.18577700553836,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5502",
+      "elegivel": true,
+      "autoriasTotal": 388,
+      "autoriasAprovadas": 13,
+      "produtividadePonderada": 452.19999999999754,
+      "efetividadePonderada": 97.8,
+      "efetividadeBase": 1392.3999999999999,
+      "tramitacao": {
+        "normativas": 133,
+        "porEtapa": {
+          "sem_avanco": 112,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 7
+        },
+        "pontosPonderados": 97.8,
+        "pesoTotal": 348.09999999999997,
+        "pesoQuadradoTotal": 974.0700000000002,
+        "proporcao": 0.07023843723068085,
+        "amostraEfetiva": 124.39928341905608,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5523",
+      "elegivel": true,
+      "autoriasTotal": 187,
+      "autoriasAprovadas": 3,
+      "produtividadePonderada": 144.9000000000004,
+      "efetividadePonderada": 47.5,
+      "efetividadeBase": 332,
+      "tramitacao": {
+        "normativas": 33,
+        "porEtapa": {
+          "sem_avanco": 21,
+          "instrucao": 9,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 47.5,
+        "pesoTotal": 83,
+        "pesoQuadradoTotal": 227,
+        "proporcao": 0.1430722891566265,
+        "amostraEfetiva": 30.348017621145374,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5525",
+      "elegivel": true,
+      "autoriasTotal": 172,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 115.20000000000039,
+      "efetividadePonderada": 20.8,
+      "efetividadeBase": 217.60000000000002,
+      "tramitacao": {
+        "normativas": 21,
+        "porEtapa": {
+          "sem_avanco": 15,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 20.8,
+        "pesoTotal": 54.400000000000006,
+        "pesoQuadradoTotal": 152.38,
+        "proporcao": 0.09558823529411764,
+        "amostraEfetiva": 19.420921380758635,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5672",
+      "elegivel": true,
+      "autoriasTotal": 389,
+      "autoriasAprovadas": 13,
+      "produtividadePonderada": 386.59999999999866,
+      "efetividadePonderada": 93.8,
+      "efetividadeBase": 1098,
+      "tramitacao": {
+        "normativas": 114,
+        "porEtapa": {
+          "sem_avanco": 91,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 93.8,
+        "pesoTotal": 274.5,
+        "pesoQuadradoTotal": 729.45,
+        "proporcao": 0.08542805100182149,
+        "amostraEfetiva": 103.2973473164713,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5718",
+      "elegivel": true,
+      "autoriasTotal": 438,
+      "autoriasAprovadas": 3,
+      "produtividadePonderada": 260.3000000000013,
+      "efetividadePonderada": 45.3,
+      "efetividadeBase": 415.6,
+      "tramitacao": {
+        "normativas": 49,
+        "porEtapa": {
+          "sem_avanco": 34,
+          "instrucao": 12,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 45.3,
+        "pesoTotal": 103.9,
+        "pesoQuadradoTotal": 252.63,
+        "proporcao": 0.10899903753609239,
+        "amostraEfetiva": 42.73130665399992,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5732",
+      "elegivel": true,
+      "autoriasTotal": 90,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 58.89999999999993,
+      "efetividadePonderada": 56.8,
+      "efetividadeBase": 110.8,
+      "tramitacao": {
+        "normativas": 14,
+        "porEtapa": {
+          "sem_avanco": 5,
+          "instrucao": 1,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 56.8,
+        "pesoTotal": 27.7,
+        "pesoQuadradoTotal": 61.19,
+        "proporcao": 0.5126353790613718,
+        "amostraEfetiva": 12.53946723320804,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5736",
+      "elegivel": true,
+      "autoriasTotal": 461,
+      "autoriasAprovadas": 21,
+      "produtividadePonderada": 381.0999999999976,
+      "efetividadePonderada": 125.60000000000001,
+      "efetividadeBase": 936.3999999999997,
+      "tramitacao": {
+        "normativas": 97,
+        "porEtapa": {
+          "sem_avanco": 67,
+          "instrucao": 9,
+          "aprovado_senado": 0,
+          "camara": 9,
+          "sancao": 0,
+          "norma": 12
+        },
+        "pontosPonderados": 125.60000000000001,
+        "pesoTotal": 234.09999999999994,
+        "pesoQuadradoTotal": 632.2700000000001,
+        "proporcao": 0.1341307133703546,
+        "amostraEfetiva": 86.67627753965863,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5748",
+      "elegivel": true,
+      "autoriasTotal": 249,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 206.30000000000064,
+      "efetividadePonderada": 66.8,
+      "efetividadeBase": 518.8,
+      "tramitacao": {
+        "normativas": 60,
+        "porEtapa": {
+          "sem_avanco": 43,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 66.8,
+        "pesoTotal": 129.7,
+        "pesoQuadradoTotal": 316.69,
+        "proporcao": 0.12875867386276021,
+        "amostraEfetiva": 53.118475480754036,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5783",
+      "elegivel": true,
+      "autoriasTotal": 163,
+      "autoriasAprovadas": 5,
+      "produtividadePonderada": 134.50000000000023,
+      "efetividadePonderada": 34,
+      "efetividadeBase": 336,
+      "tramitacao": {
+        "normativas": 39,
+        "porEtapa": {
+          "sem_avanco": 26,
+          "instrucao": 8,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 34,
+        "pesoTotal": 84,
+        "pesoQuadradoTotal": 208.5,
+        "proporcao": 0.10119047619047619,
+        "amostraEfetiva": 33.84172661870504,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5793",
+      "elegivel": true,
+      "autoriasTotal": 558,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 447.1999999999957,
+      "efetividadePonderada": 66.9,
+      "efetividadeBase": 1075.5999999999997,
+      "tramitacao": {
+        "normativas": 116,
+        "porEtapa": {
+          "sem_avanco": 95,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 66.9,
+        "pesoTotal": 268.8999999999999,
+        "pesoQuadradoTotal": 699.0300000000002,
+        "proporcao": 0.062197843064336206,
+        "amostraEfetiva": 103.43935167303255,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5894",
+      "elegivel": true,
+      "autoriasTotal": 290,
+      "autoriasAprovadas": 9,
+      "produtividadePonderada": 344.09999999999906,
+      "efetividadePonderada": 71.2,
+      "efetividadeBase": 1088.8,
+      "tramitacao": {
+        "normativas": 115,
+        "porEtapa": {
+          "sem_avanco": 94,
+          "instrucao": 12,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 71.2,
+        "pesoTotal": 272.2,
+        "pesoQuadradoTotal": 718.1400000000001,
+        "proporcao": 0.06539309331373991,
+        "amostraEfetiva": 103.17325312613137,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5895",
+      "elegivel": true,
+      "autoriasTotal": 600,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 515.7999999999969,
+      "efetividadePonderada": 82,
+      "efetividadeBase": 1354,
+      "tramitacao": {
+        "normativas": 163,
+        "porEtapa": {
+          "sem_avanco": 140,
+          "instrucao": 15,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 82,
+        "pesoTotal": 338.5,
+        "pesoQuadradoTotal": 790.25,
+        "proporcao": 0.060561299852289516,
+        "amostraEfetiva": 144.99493831066118,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5899",
+      "elegivel": true,
+      "autoriasTotal": 144,
+      "autoriasAprovadas": 5,
+      "produtividadePonderada": 156.70000000000022,
+      "efetividadePonderada": 35.5,
+      "efetividadeBase": 472.40000000000003,
+      "tramitacao": {
+        "normativas": 48,
+        "porEtapa": {
+          "sem_avanco": 40,
+          "instrucao": 3,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 35.5,
+        "pesoTotal": 118.10000000000001,
+        "pesoQuadradoTotal": 315.07,
+        "proporcao": 0.07514817950889076,
+        "amostraEfetiva": 44.268289586441114,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5905",
+      "elegivel": true,
+      "autoriasTotal": 130,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 136.40000000000026,
+      "efetividadePonderada": 37,
+      "efetividadeBase": 400.8,
+      "tramitacao": {
+        "normativas": 42,
+        "porEtapa": {
+          "sem_avanco": 31,
+          "instrucao": 9,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 37,
+        "pesoTotal": 100.2,
+        "pesoQuadradoTotal": 265.44,
+        "proporcao": 0.09231536926147704,
+        "amostraEfetiva": 37.82414104882459,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5906",
+      "elegivel": true,
+      "autoriasTotal": 142,
+      "autoriasAprovadas": 9,
+      "produtividadePonderada": 144.80000000000007,
+      "efetividadePonderada": 48.5,
+      "efetividadeBase": 470,
+      "tramitacao": {
+        "normativas": 74,
+        "porEtapa": {
+          "sem_avanco": 55,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 48.5,
+        "pesoTotal": 117.5,
+        "pesoQuadradoTotal": 204.25,
+        "proporcao": 0.10319148936170212,
+        "amostraEfetiva": 67.59485924112607,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5917",
+      "elegivel": true,
+      "autoriasTotal": 117,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 116.10000000000016,
+      "efetividadePonderada": 49.5,
+      "efetividadeBase": 340.8,
+      "tramitacao": {
+        "normativas": 40,
+        "porEtapa": {
+          "sem_avanco": 26,
+          "instrucao": 7,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 49.5,
+        "pesoTotal": 85.2,
+        "pesoQuadradoTotal": 207.44,
+        "proporcao": 0.14524647887323944,
+        "amostraEfetiva": 34.99344388738913,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5924",
+      "elegivel": true,
+      "autoriasTotal": 124,
+      "autoriasAprovadas": 3,
+      "produtividadePonderada": 179.00000000000017,
+      "efetividadePonderada": 23.5,
+      "efetividadeBase": 602,
+      "tramitacao": {
+        "normativas": 54,
+        "porEtapa": {
+          "sem_avanco": 48,
+          "instrucao": 3,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 23.5,
+        "pesoTotal": 150.5,
+        "pesoQuadradoTotal": 436.25,
+        "proporcao": 0.03903654485049834,
+        "amostraEfetiva": 51.920343839541545,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5926",
+      "elegivel": true,
+      "autoriasTotal": 416,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 414.7999999999972,
+      "efetividadePonderada": 80.5,
+      "efetividadeBase": 1160.8,
+      "tramitacao": {
+        "normativas": 106,
+        "porEtapa": {
+          "sem_avanco": 87,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 80.5,
+        "pesoTotal": 290.2,
+        "pesoQuadradoTotal": 836.44,
+        "proporcao": 0.0693487250172295,
+        "amostraEfetiva": 100.68389842666538,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5936",
+      "elegivel": true,
+      "autoriasTotal": 637,
+      "autoriasAprovadas": 16,
+      "produtividadePonderada": 491.29999999999467,
+      "efetividadePonderada": 97.2,
+      "efetividadeBase": 1120.8,
+      "tramitacao": {
+        "normativas": 114,
+        "porEtapa": {
+          "sem_avanco": 91,
+          "instrucao": 7,
+          "aprovado_senado": 0,
+          "camara": 8,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 97.2,
+        "pesoTotal": 280.2,
+        "pesoQuadradoTotal": 753.6400000000001,
+        "proporcao": 0.0867237687366167,
+        "amostraEfetiva": 104.17711374130883,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5942",
+      "elegivel": true,
+      "autoriasTotal": 300,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 359.9999999999994,
+      "efetividadePonderada": 57,
+      "efetividadeBase": 1160.8,
+      "tramitacao": {
+        "normativas": 127,
+        "porEtapa": {
+          "sem_avanco": 104,
+          "instrucao": 16,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 57,
+        "pesoTotal": 290.2,
+        "pesoQuadradoTotal": 740.94,
+        "proporcao": 0.04910406616126809,
+        "amostraEfetiva": 113.66107916970333,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5953",
+      "elegivel": true,
+      "autoriasTotal": 331,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 243.30000000000086,
+      "efetividadePonderada": 37,
+      "efetividadeBase": 540,
+      "tramitacao": {
+        "normativas": 65,
+        "porEtapa": {
+          "sem_avanco": 50,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 37,
+        "pesoTotal": 135,
+        "pesoQuadradoTotal": 315.5,
+        "proporcao": 0.06851851851851852,
+        "amostraEfetiva": 57.765451664025356,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5959",
+      "elegivel": true,
+      "autoriasTotal": 283,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 369.8999999999997,
+      "efetividadePonderada": 86.5,
+      "efetividadeBase": 1223.6,
+      "tramitacao": {
+        "normativas": 125,
+        "porEtapa": {
+          "sem_avanco": 105,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 86.5,
+        "pesoTotal": 305.9,
+        "pesoQuadradoTotal": 817.63,
+        "proporcao": 0.07069303694017653,
+        "amostraEfetiva": 114.44639996086248,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5967",
+      "elegivel": true,
+      "autoriasTotal": 279,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 307.49999999999994,
+      "efetividadePonderada": 62.5,
+      "efetividadeBase": 934.8,
+      "tramitacao": {
+        "normativas": 96,
+        "porEtapa": {
+          "sem_avanco": 80,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 62.5,
+        "pesoTotal": 233.7,
+        "pesoQuadradoTotal": 623.19,
+        "proporcao": 0.06685922122379119,
+        "amostraEfetiva": 87.63890627256534,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5973",
+      "elegivel": true,
+      "autoriasTotal": 96,
+      "autoriasAprovadas": 3,
+      "produtividadePonderada": 68.59999999999991,
+      "efetividadePonderada": 20.8,
+      "efetividadeBase": 150.8,
+      "tramitacao": {
+        "normativas": 19,
+        "porEtapa": {
+          "sem_avanco": 13,
+          "instrucao": 3,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 20.8,
+        "pesoTotal": 37.7,
+        "pesoQuadradoTotal": 87.19,
+        "proporcao": 0.13793103448275862,
+        "amostraEfetiva": 16.301066636082123,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5974",
+      "elegivel": false,
+      "autoriasTotal": 12,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 10.6,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 30,
+      "tramitacao": {
+        "normativas": 5,
+        "porEtapa": {
+          "sem_avanco": 5,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 7.5,
+        "pesoQuadradoTotal": 11.25,
+        "proporcao": 0,
+        "amostraEfetiva": 5,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5976",
+      "elegivel": true,
+      "autoriasTotal": 785,
+      "autoriasAprovadas": 19,
+      "produtividadePonderada": 640.2999999999931,
+      "efetividadePonderada": 99.4,
+      "efetividadeBase": 1617.9999999999993,
+      "tramitacao": {
+        "normativas": 201,
+        "porEtapa": {
+          "sem_avanco": 173,
+          "instrucao": 9,
+          "aprovado_senado": 0,
+          "camara": 13,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 99.4,
+        "pesoTotal": 404.49999999999983,
+        "pesoQuadradoTotal": 945.0500000000006,
+        "proporcao": 0.06143386897404206,
+        "amostraEfetiva": 173.1339611660756,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5977",
+      "elegivel": false,
+      "autoriasTotal": 4,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 1.6,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 0,
+      "tramitacao": {
+        "normativas": 0,
+        "porEtapa": {
+          "sem_avanco": 0,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 0,
+        "pesoQuadradoTotal": 0,
+        "proporcao": 0,
+        "amostraEfetiva": 0,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5979",
+      "elegivel": true,
+      "autoriasTotal": 371,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 265.30000000000103,
+      "efetividadePonderada": 58.5,
+      "efetividadeBase": 572,
+      "tramitacao": {
+        "normativas": 68,
+        "porEtapa": {
+          "sem_avanco": 46,
+          "instrucao": 16,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 58.5,
+        "pesoTotal": 143,
+        "pesoQuadradoTotal": 344,
+        "proporcao": 0.10227272727272728,
+        "amostraEfetiva": 59.44476744186046,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5982",
+      "elegivel": true,
+      "autoriasTotal": 339,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 322.99999999999983,
+      "efetividadePonderada": 81,
+      "efetividadeBase": 934.8,
+      "tramitacao": {
+        "normativas": 120,
+        "porEtapa": {
+          "sem_avanco": 96,
+          "instrucao": 14,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 81,
+        "pesoTotal": 233.7,
+        "pesoQuadradoTotal": 517.19,
+        "proporcao": 0.08664955070603338,
+        "amostraEfetiva": 105.60082368181904,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5985",
+      "elegivel": true,
+      "autoriasTotal": 538,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 353.89999999999753,
+      "efetividadePonderada": 85,
+      "efetividadeBase": 662.8,
+      "tramitacao": {
+        "normativas": 68,
+        "porEtapa": {
+          "sem_avanco": 52,
+          "instrucao": 5,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 9
+        },
+        "pontosPonderados": 85,
+        "pesoTotal": 165.7,
+        "pesoQuadradoTotal": 447.19,
+        "proporcao": 0.12824381412190708,
+        "amostraEfetiva": 61.39781748250184,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5988",
+      "elegivel": true,
+      "autoriasTotal": 333,
+      "autoriasAprovadas": 3,
+      "produtividadePonderada": 298.8999999999998,
+      "efetividadePonderada": 44,
+      "efetividadeBase": 832.4000000000001,
+      "tramitacao": {
+        "normativas": 108,
+        "porEtapa": {
+          "sem_avanco": 93,
+          "instrucao": 12,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 44,
+        "pesoTotal": 208.10000000000002,
+        "pesoQuadradoTotal": 461.57,
+        "proporcao": 0.05285920230658337,
+        "amostraEfetiva": 93.822410468618,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5990",
+      "elegivel": true,
+      "autoriasTotal": 408,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 402.2999999999988,
+      "efetividadePonderada": 70.5,
+      "efetividadeBase": 1198,
+      "tramitacao": {
+        "normativas": 154,
+        "porEtapa": {
+          "sem_avanco": 128,
+          "instrucao": 15,
+          "aprovado_senado": 0,
+          "camara": 10,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 70.5,
+        "pesoTotal": 299.5,
+        "pesoQuadradoTotal": 659.9500000000002,
+        "proporcao": 0.05884808013355593,
+        "amostraEfetiva": 135.9197666489885,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5991",
+      "elegivel": false,
+      "autoriasTotal": 24,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 35.699999999999996,
+      "efetividadePonderada": 7,
+      "efetividadeBase": 136,
+      "tramitacao": {
+        "normativas": 20,
+        "porEtapa": {
+          "sem_avanco": 18,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 7,
+        "pesoTotal": 34,
+        "pesoQuadradoTotal": 64,
+        "proporcao": 0.051470588235294115,
+        "amostraEfetiva": 18.0625,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "5998",
+      "elegivel": true,
+      "autoriasTotal": 264,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 181.70000000000073,
+      "efetividadePonderada": 56.5,
+      "efetividadeBase": 372,
+      "tramitacao": {
+        "normativas": 43,
+        "porEtapa": {
+          "sem_avanco": 25,
+          "instrucao": 10,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 56.5,
+        "pesoTotal": 93,
+        "pesoQuadradoTotal": 231.5,
+        "proporcao": 0.15188172043010753,
+        "amostraEfetiva": 37.360691144708426,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6008",
+      "elegivel": true,
+      "autoriasTotal": 131,
+      "autoriasAprovadas": 4,
+      "produtividadePonderada": 87.90000000000016,
+      "efetividadePonderada": 35.8,
+      "efetividadeBase": 170.8,
+      "tramitacao": {
+        "normativas": 18,
+        "porEtapa": {
+          "sem_avanco": 10,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 35.8,
+        "pesoTotal": 42.7,
+        "pesoQuadradoTotal": 112.69,
+        "proporcao": 0.20960187353629975,
+        "amostraEfetiva": 16.179696512556575,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6009",
+      "elegivel": true,
+      "autoriasTotal": 631,
+      "autoriasAprovadas": 31,
+      "produtividadePonderada": 566.9999999999945,
+      "efetividadePonderada": 171,
+      "efetividadeBase": 1548.3999999999999,
+      "tramitacao": {
+        "normativas": 185,
+        "porEtapa": {
+          "sem_avanco": 133,
+          "instrucao": 21,
+          "aprovado_senado": 0,
+          "camara": 16,
+          "sancao": 0,
+          "norma": 15
+        },
+        "pontosPonderados": 171,
+        "pesoTotal": 387.09999999999997,
+        "pesoQuadradoTotal": 927.0700000000002,
+        "proporcao": 0.11043657969516922,
+        "amostraEfetiva": 161.63440732630755,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6010",
+      "elegivel": true,
+      "autoriasTotal": 141,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 139.50000000000023,
+      "efetividadePonderada": 35,
+      "efetividadeBase": 404,
+      "tramitacao": {
+        "normativas": 46,
+        "porEtapa": {
+          "sem_avanco": 35,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 35,
+        "pesoTotal": 101,
+        "pesoQuadradoTotal": 250.5,
+        "proporcao": 0.08663366336633663,
+        "amostraEfetiva": 40.72255489021956,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6011",
+      "elegivel": false,
+      "autoriasTotal": 17,
+      "autoriasAprovadas": 1,
+      "produtividadePonderada": 26.299999999999997,
+      "efetividadePonderada": 8.5,
+      "efetividadeBase": 94,
+      "tramitacao": {
+        "normativas": 10,
+        "porEtapa": {
+          "sem_avanco": 6,
+          "instrucao": 3,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 8.5,
+        "pesoTotal": 23.5,
+        "pesoQuadradoTotal": 61.75,
+        "proporcao": 0.09042553191489362,
+        "amostraEfetiva": 8.94331983805668,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6015",
+      "elegivel": false,
+      "autoriasTotal": 27,
+      "autoriasAprovadas": 1,
+      "produtividadePonderada": 28.799999999999986,
+      "efetividadePonderada": 6,
+      "efetividadeBase": 86.8,
+      "tramitacao": {
+        "normativas": 11,
+        "porEtapa": {
+          "sem_avanco": 10,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 1,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 6,
+        "pesoTotal": 21.7,
+        "pesoQuadradoTotal": 47.69,
+        "proporcao": 0.06912442396313365,
+        "amostraEfetiva": 9.873977773118055,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6021",
+      "elegivel": false,
+      "autoriasTotal": 32,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 36.29999999999998,
+      "efetividadePonderada": 9,
+      "efetividadeBase": 108,
+      "tramitacao": {
+        "normativas": 9,
+        "porEtapa": {
+          "sem_avanco": 6,
+          "instrucao": 3,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 9,
+        "pesoTotal": 27,
+        "pesoQuadradoTotal": 81,
+        "proporcao": 0.08333333333333333,
+        "amostraEfetiva": 9,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6025",
+      "elegivel": false,
+      "autoriasTotal": 42,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 34.899999999999984,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 90,
+      "tramitacao": {
+        "normativas": 12,
+        "porEtapa": {
+          "sem_avanco": 12,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 22.5,
+        "pesoQuadradoTotal": 47.25,
+        "proporcao": 0,
+        "amostraEfetiva": 10.714285714285714,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6027",
+      "elegivel": true,
+      "autoriasTotal": 488,
+      "autoriasAprovadas": 17,
+      "produtividadePonderada": 541.8999999999978,
+      "efetividadePonderada": 123,
+      "efetividadeBase": 1702.7999999999997,
+      "tramitacao": {
+        "normativas": 205,
+        "porEtapa": {
+          "sem_avanco": 175,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 8,
+          "sancao": 1,
+          "norma": 8
+        },
+        "pontosPonderados": 123,
+        "pesoTotal": 425.69999999999993,
+        "pesoQuadradoTotal": 990.5900000000004,
+        "proporcao": 0.0722339675828048,
+        "amostraEfetiva": 182.9419739751056,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6295",
+      "elegivel": false,
+      "autoriasTotal": 13,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 12.200000000000001,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 36,
+      "tramitacao": {
+        "normativas": 5,
+        "porEtapa": {
+          "sem_avanco": 5,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 9,
+        "pesoQuadradoTotal": 18,
+        "proporcao": 0,
+        "amostraEfetiva": 4.5,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6304",
+      "elegivel": true,
+      "autoriasTotal": 233,
+      "autoriasAprovadas": 9,
+      "produtividadePonderada": 255.00000000000043,
+      "efetividadePonderada": 84,
+      "efetividadeBase": 770.8,
+      "tramitacao": {
+        "normativas": 79,
+        "porEtapa": {
+          "sem_avanco": 55,
+          "instrucao": 15,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 84,
+        "pesoTotal": 192.7,
+        "pesoQuadradoTotal": 516.69,
+        "proporcao": 0.10897768552153607,
+        "amostraEfetiva": 71.86763823569257,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6305",
+      "elegivel": false,
+      "autoriasTotal": 8,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 10.3,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 38,
+      "tramitacao": {
+        "normativas": 6,
+        "porEtapa": {
+          "sem_avanco": 6,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 9.5,
+        "pesoQuadradoTotal": 15.25,
+        "proporcao": 0,
+        "amostraEfetiva": 5.918032786885246,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6331",
+      "elegivel": true,
+      "autoriasTotal": 371,
+      "autoriasAprovadas": 11,
+      "produtividadePonderada": 336.5999999999991,
+      "efetividadePonderada": 78.9,
+      "efetividadeBase": 888.7999999999998,
+      "tramitacao": {
+        "normativas": 88,
+        "porEtapa": {
+          "sem_avanco": 66,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 5
+        },
+        "pontosPonderados": 78.9,
+        "pesoTotal": 222.19999999999996,
+        "pesoQuadradoTotal": 612.1400000000001,
+        "proporcao": 0.0887713771377138,
+        "amostraEfetiva": 80.65612441598323,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6335",
+      "elegivel": true,
+      "autoriasTotal": 1555,
+      "autoriasAprovadas": 26,
+      "produtividadePonderada": 1040.1999999999794,
+      "efetividadePonderada": 176.89999999999998,
+      "efetividadeBase": 2021.6,
+      "tramitacao": {
+        "normativas": 230,
+        "porEtapa": {
+          "sem_avanco": 176,
+          "instrucao": 28,
+          "aprovado_senado": 0,
+          "camara": 11,
+          "sancao": 0,
+          "norma": 15
+        },
+        "pontosPonderados": 176.89999999999998,
+        "pesoTotal": 505.4,
+        "pesoQuadradoTotal": 1265.0800000000004,
+        "proporcao": 0.08750494657696874,
+        "amostraEfetiva": 201.90751573023041,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6336",
+      "elegivel": false,
+      "autoriasTotal": 24,
+      "autoriasAprovadas": 3,
+      "produtividadePonderada": 25.499999999999996,
+      "efetividadePonderada": 16.3,
+      "efetividadeBase": 86.8,
+      "tramitacao": {
+        "normativas": 15,
+        "porEtapa": {
+          "sem_avanco": 11,
+          "instrucao": 1,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 3
+        },
+        "pontosPonderados": 16.3,
+        "pesoTotal": 21.7,
+        "pesoQuadradoTotal": 31.69,
+        "proporcao": 0.18778801843317974,
+        "amostraEfetiva": 14.859261596718207,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6337",
+      "elegivel": true,
+      "autoriasTotal": 454,
+      "autoriasAprovadas": 8,
+      "produtividadePonderada": 618.9999999999976,
+      "efetividadePonderada": 70.5,
+      "efetividadeBase": 2185.2,
+      "tramitacao": {
+        "normativas": 275,
+        "porEtapa": {
+          "sem_avanco": 254,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 4
+        },
+        "pontosPonderados": 70.5,
+        "pesoTotal": 546.3,
+        "pesoQuadradoTotal": 1223.0100000000002,
+        "proporcao": 0.03226249313563976,
+        "amostraEfetiva": 244.0239164029729,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6338",
+      "elegivel": true,
+      "autoriasTotal": 388,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 235.7000000000013,
+      "efetividadePonderada": 73.3,
+      "efetividadeBase": 390.8,
+      "tramitacao": {
+        "normativas": 49,
+        "porEtapa": {
+          "sem_avanco": 26,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 6
+        },
+        "pontosPonderados": 73.3,
+        "pesoTotal": 97.7,
+        "pesoQuadradoTotal": 224.69,
+        "proporcao": 0.1875639713408393,
+        "amostraEfetiva": 42.48204192442922,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6340",
+      "elegivel": true,
+      "autoriasTotal": 461,
+      "autoriasAprovadas": 10,
+      "produtividadePonderada": 441.0999999999971,
+      "efetividadePonderada": 64.2,
+      "efetividadeBase": 1213.9999999999993,
+      "tramitacao": {
+        "normativas": 128,
+        "porEtapa": {
+          "sem_avanco": 114,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 7
+        },
+        "pontosPonderados": 64.2,
+        "pesoTotal": 303.49999999999983,
+        "pesoQuadradoTotal": 801.3500000000007,
+        "proporcao": 0.05288303130148273,
+        "amostraEfetiva": 114.94634055032111,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6341",
+      "elegivel": true,
+      "autoriasTotal": 726,
+      "autoriasAprovadas": 14,
+      "produtividadePonderada": 645.7999999999935,
+      "efetividadePonderada": 109.4,
+      "efetividadeBase": 1676.7999999999997,
+      "tramitacao": {
+        "normativas": 167,
+        "porEtapa": {
+          "sem_avanco": 141,
+          "instrucao": 12,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 8
+        },
+        "pontosPonderados": 109.4,
+        "pesoTotal": 419.19999999999993,
+        "pesoQuadradoTotal": 1146.6400000000003,
+        "proporcao": 0.06524332061068704,
+        "amostraEfetiva": 153.255285006628,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6342",
+      "elegivel": true,
+      "autoriasTotal": 512,
+      "autoriasAprovadas": 17,
+      "produtividadePonderada": 503.7999999999961,
+      "efetividadePonderada": 101.9,
+      "efetividadeBase": 1455.5999999999995,
+      "tramitacao": {
+        "normativas": 166,
+        "porEtapa": {
+          "sem_avanco": 140,
+          "instrucao": 9,
+          "aprovado_senado": 0,
+          "camara": 8,
+          "sancao": 0,
+          "norma": 9
+        },
+        "pontosPonderados": 101.9,
+        "pesoTotal": 363.89999999999986,
+        "pesoQuadradoTotal": 905.2300000000007,
+        "proporcao": 0.07000549601538887,
+        "amostraEfetiva": 146.28681108668493,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6345",
+      "elegivel": true,
+      "autoriasTotal": 76,
+      "autoriasAprovadas": 5,
+      "produtividadePonderada": 78.00000000000001,
+      "efetividadePonderada": 35.5,
+      "efetividadeBase": 224,
+      "tramitacao": {
+        "normativas": 22,
+        "porEtapa": {
+          "sem_avanco": 12,
+          "instrucao": 5,
+          "aprovado_senado": 0,
+          "camara": 3,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 35.5,
+        "pesoTotal": 56,
+        "pesoQuadradoTotal": 155,
+        "proporcao": 0.15848214285714285,
+        "amostraEfetiva": 20.232258064516127,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6350",
+      "elegivel": true,
+      "autoriasTotal": 262,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 182.70000000000067,
+      "efetividadePonderada": 62.5,
+      "efetividadeBase": 396,
+      "tramitacao": {
+        "normativas": 56,
+        "porEtapa": {
+          "sem_avanco": 27,
+          "instrucao": 23,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 2
+        },
+        "pontosPonderados": 62.5,
+        "pesoTotal": 99,
+        "pesoQuadradoTotal": 200.5,
+        "proporcao": 0.15782828282828282,
+        "amostraEfetiva": 48.88279301745636,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6351",
+      "elegivel": false,
+      "autoriasTotal": 46,
+      "autoriasAprovadas": 6,
+      "produtividadePonderada": 45.399999999999984,
+      "efetividadePonderada": 28.5,
+      "efetividadeBase": 140,
+      "tramitacao": {
+        "normativas": 21,
+        "porEtapa": {
+          "sem_avanco": 11,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 5,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 28.5,
+        "pesoTotal": 35,
+        "pesoQuadradoTotal": 62.5,
+        "proporcao": 0.20357142857142857,
+        "amostraEfetiva": 19.6,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6358",
+      "elegivel": true,
+      "autoriasTotal": 155,
+      "autoriasAprovadas": 7,
+      "produtividadePonderada": 149.80000000000027,
+      "efetividadePonderada": 44.5,
+      "efetividadeBase": 444,
+      "tramitacao": {
+        "normativas": 59,
+        "porEtapa": {
+          "sem_avanco": 41,
+          "instrucao": 11,
+          "aprovado_senado": 0,
+          "camara": 6,
+          "sancao": 0,
+          "norma": 1
+        },
+        "pontosPonderados": 44.5,
+        "pesoTotal": 111,
+        "pesoQuadradoTotal": 238,
+        "proporcao": 0.10022522522522523,
+        "amostraEfetiva": 51.76890756302521,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6359",
+      "elegivel": false,
+      "autoriasTotal": 6,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 6.800000000000001,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 24,
+      "tramitacao": {
+        "normativas": 4,
+        "porEtapa": {
+          "sem_avanco": 4,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 6,
+        "pesoQuadradoTotal": 9,
+        "proporcao": 0,
+        "amostraEfetiva": 4,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6362",
+      "elegivel": false,
+      "autoriasTotal": 28,
+      "autoriasAprovadas": 2,
+      "produtividadePonderada": 38.69999999999999,
+      "efetividadePonderada": 10.5,
+      "efetividadeBase": 130.8,
+      "tramitacao": {
+        "normativas": 13,
+        "porEtapa": {
+          "sem_avanco": 10,
+          "instrucao": 1,
+          "aprovado_senado": 0,
+          "camara": 2,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 10.5,
+        "pesoTotal": 32.7,
+        "pesoQuadradoTotal": 89.19,
+        "proporcao": 0.08027522935779816,
+        "amostraEfetiva": 11.988900100908175,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6363",
+      "elegivel": false,
+      "autoriasTotal": 34,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 46.99999999999999,
+      "efetividadePonderada": 6,
+      "efetividadeBase": 162,
+      "tramitacao": {
+        "normativas": 18,
+        "porEtapa": {
+          "sem_avanco": 14,
+          "instrucao": 4,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 6,
+        "pesoTotal": 40.5,
+        "pesoQuadradoTotal": 101.25,
+        "proporcao": 0.037037037037037035,
+        "amostraEfetiva": 16.2,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6366",
+      "elegivel": false,
+      "autoriasTotal": 14,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 12.100000000000003,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 30,
+      "tramitacao": {
+        "normativas": 3,
+        "porEtapa": {
+          "sem_avanco": 3,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 7.5,
+        "pesoQuadradoTotal": 20.25,
+        "proporcao": 0,
+        "amostraEfetiva": 2.7777777777777777,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6369",
+      "elegivel": true,
+      "autoriasTotal": 198,
+      "autoriasAprovadas": 4,
+      "produtividadePonderada": 151.6000000000004,
+      "efetividadePonderada": 37.5,
+      "efetividadeBase": 356,
+      "tramitacao": {
+        "normativas": 45,
+        "porEtapa": {
+          "sem_avanco": 28,
+          "instrucao": 13,
+          "aprovado_senado": 0,
+          "camara": 4,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 37.5,
+        "pesoTotal": 89,
+        "pesoQuadradoTotal": 203,
+        "proporcao": 0.10533707865168539,
+        "amostraEfetiva": 39.01970443349754,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6372",
+      "elegivel": false,
+      "autoriasTotal": 18,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 17.500000000000004,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 54,
+      "tramitacao": {
+        "normativas": 8,
+        "porEtapa": {
+          "sem_avanco": 8,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 13.5,
+        "pesoQuadradoTotal": 24.75,
+        "proporcao": 0,
+        "amostraEfetiva": 7.363636363636363,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6374",
+      "elegivel": false,
+      "autoriasTotal": 13,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 21.9,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 82.8,
+      "tramitacao": {
+        "normativas": 10,
+        "porEtapa": {
+          "sem_avanco": 10,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 20.7,
+        "pesoQuadradoTotal": 48.69,
+        "proporcao": 0,
+        "amostraEfetiva": 8.800369685767098,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    },
+    {
+      "codigo": "6381",
+      "elegivel": false,
+      "autoriasTotal": 37,
+      "autoriasAprovadas": 0,
+      "produtividadePonderada": 23.19999999999998,
+      "efetividadePonderada": 0,
+      "efetividadeBase": 40.8,
+      "tramitacao": {
+        "normativas": 5,
+        "porEtapa": {
+          "sem_avanco": 5,
+          "instrucao": 0,
+          "aprovado_senado": 0,
+          "camara": 0,
+          "sancao": 0,
+          "norma": 0
+        },
+        "pontosPonderados": 0,
+        "pesoTotal": 10.2,
+        "pesoQuadradoTotal": 23.939999999999998,
+        "proporcao": 0,
+        "amostraEfetiva": 4.345864661654136,
+        "evidenciasSemData": 0,
+        "dataCorte": "2026-10-29"
+      }
+    }
+  ],
+  "limites": "Comparação descritiva da efetividade, não validação causal, nem simulação do IDS total. Pesos não foram escolhidos para favorecer posições individuais."
+}

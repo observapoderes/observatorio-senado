@@ -1,0 +1,95 @@
+/* Painel de administração: identidade do DESIGN.md em CSS comum, sem depender dos componentes do site. */
+.adm {
+  --papel:#fff; --gelo:#f1f4f8; --azul:#0047bb; --azul-escuro:#00338f; --azul-lavado:#e6eefb;
+  --tinta:#0b1220; --tinta-2:#445062; --tinta-3:#5f6b7c; --contorno:#7d8a9c; --linha:#c9d1dc; --brasil:#d40058;
+  max-width: 1160px; margin: 0 auto; padding: 32px 16px 72px; color: var(--tinta);
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 25px;
+}
+@media (min-width: 640px) { .adm { padding-left: 24px; padding-right: 24px; } }
+@media (min-width: 1024px) { .adm { padding-left: 40px; padding-right: 40px; } }
+.adm *, .adm *::before, .adm *::after { box-sizing: border-box; }
+.adm h1 { margin: 0 0 12px; font-size: 36px; line-height: 37px; font-weight: 700; font-stretch: 76%; text-wrap: balance; }
+.adm h2 { margin: 0 0 12px; font-size: 24px; line-height: 28px; font-weight: 700; font-stretch: 80%; }
+.adm h3 { margin: 0 0 8px; font-size: 18px; line-height: 24px; font-weight: 700; font-stretch: 88%; }
+.adm p { margin: 0 0 12px; max-width: 68ch; }
+.adm a, .adm .link { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.adm a:hover, .adm .link:hover { color: var(--azul-escuro); }
+.adm .link.perigo { color: var(--brasil); }
+.adm .link:disabled { color: var(--tinta-3); cursor: not-allowed; text-decoration: none; }
+.adm :focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.adm .apoio { font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.adm .secao { border-top: 1px solid var(--tinta); padding-top: 8px; margin-top: 48px; }
+.adm .topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-bottom: 1px solid var(--tinta); padding-bottom: 12px; margin-bottom: 24px; }
+.adm .topo nav { display: flex; gap: 24px; font-size: 15px; }
+.adm .topo nav a[aria-current="page"] { color: var(--tinta); font-weight: 650; text-decoration: none; border-bottom: 4px solid var(--azul); padding-bottom: 4px; }
+.adm .btn { min-height: 44px; padding: 0 18px; border-radius: 2px; border: 1px solid var(--azul); background: var(--azul); color: #fff; font-weight: 600; font-size: 16px; line-height: 1; font-family: inherit; cursor: pointer; }
+.adm .btn:hover, .adm .btn:active { background: var(--azul-escuro); border-color: var(--azul-escuro); }
+.adm .btn.sec { background: var(--papel); color: var(--tinta); border-color: var(--tinta); }
+.adm .btn.sec:hover, .adm .btn.sec:active { background: var(--azul-lavado); }
+.adm .btn.perigo { background: var(--brasil); border-color: var(--brasil); }
+.adm .btn:disabled { background: var(--gelo); border-color: var(--gelo); color: var(--tinta-3); cursor: not-allowed; }
+.adm .linha-acoes { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.adm label.campo { display: block; font-size: 13px; line-height: 18px; font-weight: 600; margin-bottom: 12px; }
+.adm input[type=text], .adm input[type=email], .adm input[type=password], .adm select, .adm textarea {
+  display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--contorno); border-radius: 2px;
+  background: var(--papel); color: var(--tinta); font-weight: 400; font-size: 16px; line-height: 25px; font-family: inherit;
+}
+.adm textarea { min-height: 88px; }
+.adm textarea.codigo { font: 14px/20px ui-monospace, Menlo, Consolas, monospace; }
+.adm .erro-campo { border: 2px solid var(--brasil) !important; }
+.adm .erro-texto { color: var(--brasil); font-size: 13px; margin-top: 4px; }
+.adm .aviso { background: var(--gelo); padding: 16px; margin: 0 0 16px; max-width: 80ch; }
+.adm .aviso h3 { margin: 0 0 4px; }
+.adm .aviso p:last-child { margin-bottom: 0; }
+.adm .resumo dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 24px; margin: 8px 0 0; font-size: 14px; line-height: 20px; }
+.adm .resumo dt { color: var(--tinta-2); }
+.adm .resumo dd { margin: 0; }
+.adm .etiqueta { display: inline-block; font-size: 12px; line-height: 16px; font-weight: 500; border: 1px solid var(--contorno); border-radius: 2px; padding: 1px 6px; color: var(--tinta-2); white-space: nowrap; }
+.adm .tabela-rolagem { overflow-x: auto; }
+.adm table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.adm th { text-align: left; font-weight: 600; padding: 8px 12px 8px 0; border-bottom: 2px solid var(--tinta); white-space: nowrap; }
+.adm td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.adm tbody tr:hover { background: var(--azul-lavado); }
+.adm td.num, .adm th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.adm .mono { font: 14px/20px ui-monospace, Menlo, Consolas, monospace; word-break: break-all; }
+.adm .abas { display: flex; flex-wrap: wrap; gap: 0 24px; border-bottom: 1px solid var(--tinta); margin-bottom: 24px; }
+.adm .abas button { background: none; border: 0; border-bottom: 4px solid transparent; margin-bottom: -1px; padding: 10px 0 6px; min-height: 44px; font-weight: 500; font-size: 15px; line-height: 20px; font-family: inherit; color: var(--tinta-2); cursor: pointer; }
+.adm .abas button[aria-selected="true"] { color: var(--tinta); font-weight: 650; border-bottom-color: var(--azul); }
+.adm .duas { display: grid; gap: 32px; grid-template-columns: 1fr; }
+.adm .lateral { display: grid; gap: 32px; grid-template-columns: 1fr; }
+@media (min-width: 1024px) { .adm .duas { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } .adm .lateral { grid-template-columns: 260px 1fr; } }
+.adm .lista-edicoes { list-style: none; margin: 0; padding: 0; }
+.adm .lista-edicoes button { width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--linha); padding: 10px 8px; min-height: 44px; font: inherit; cursor: pointer; color: var(--tinta); }
+.adm .lista-edicoes button[aria-current="true"] { background: var(--azul-lavado); font-weight: 600; }
+.adm .edicoes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); max-width: 80ch; }
+.adm .edicoes li { padding: 16px 0 8px; border-bottom: 1px solid var(--linha); }
+.adm .edicoes h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; }
+.adm .edicoes p { margin: 4px 0 0; }
+.adm .edicoes .link { min-height: 44px; }
+.adm .moldura { border: 1px solid var(--linha); background: var(--papel); }
+.adm iframe { display: block; width: 100%; height: 760px; border: 0; background: #fff; }
+.adm .certificado { border: 1px solid var(--linha); padding: 16px; margin-bottom: 16px; }
+.adm .certificado ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--linha); }
+.adm .certificado li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: 14px; line-height: 20px; }
+.adm .certificado li .acoes { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; }
+.adm dialog { border: 1px solid var(--tinta); border-radius: 0; padding: 24px; width: min(520px, calc(100vw - 32px)); color: var(--tinta); background: var(--papel); font-family: inherit; }
+.adm dialog::backdrop { background: rgba(11, 18, 32, .5); }
+.adm dialog form { margin: 0; }
+.adm .entrada { max-width: 440px; padding-top: 24px; }
+.adm .entrada .btn { width: 100%; }
+.adm .com-passkey { margin: 24px 0; padding-bottom: 20px; border-bottom: 1px solid var(--linha); }
+.adm .com-passkey .apoio { margin: 8px 0 0; }
+.adm .cadastro { max-width: 440px; }
+.adm .mensagem { background: var(--gelo); padding: 12px 16px; margin: 16px 0; font-size: 14px; line-height: 20px; white-space: pre-wrap; max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .adm .btn, .adm a { transition: background-color .12s, border-color .12s, color .12s; }
+  /* Clique, como no site: encolhe e escurece em 80 ms ao pressionar; ao soltar, volta em 140 ms. */
+  .adm .btn { transition: background-color .12s, border-color .12s, color .12s, transform .14s cubic-bezier(0.22, 1, 0.36, 1); }
+  .adm .btn:active:not(:disabled) { transform: scale(0.97); transition-duration: 80ms; }
+}
+@media (max-width: 640px) {
+  .adm h1 { font-size: 32px; line-height: 34px; }
+  .adm .resumo dl { grid-template-columns: 1fr; gap: 0; }
+  .adm .resumo dd { margin-bottom: 8px; }
+}
+.adm .duas > *, .adm .lateral > * { min-width: 0; }

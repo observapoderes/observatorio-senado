@@ -1,0 +1,49 @@
+{
+  "name": "worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "test:adm": "tsx tests/adm-falhas.ts",
+    "test:premiacao": "tsx tests/premiacao.ts",
+    "test:premiacao-edicoes": "tsx tests/premiacao-edicoes.ts",
+    "test:premiacao-minuta": "tsx --test tests/premiacao-minuta.ts",
+    "test:premiacao-legislatura": "tsx --test tests/premiacao-legislatura.ts",
+    "test:certificado": "tsx --test tests/certificado.ts",
+    "node:server": "tsx src/runtime/node/server.ts",
+    "node:cron": "tsx src/runtime/node/cron.ts",
+    "test:seguranca": "tsx --test tests/seguranca.ts",
+    "test:newsletter": "tsx --test tests/newsletter.ts",
+    "test:tramitacao": "tsx --test tests/tramitacao.ts",
+    "test:pronunciamentos": "tsx --test tests/pronunciamentos.ts",
+    "test:ranking-dados": "tsx --test tests/ranking-dados.ts",
+    "test:consulta-publica": "tsx --test tests/consulta-publica.ts",
+    "node:consulta-publica": "tsx src/runtime/node/consulta-publica-cron.ts",
+    "test:legislatura": "tsx --test tests/legislatura.ts",
+    "test:api-legislatura": "tsx --test tests/api-legislatura.ts",
+    "test:regua-fases": "tsx --test tests/regua-fases.ts",
+    "test:acesso": "tsx --test tests/acesso.ts",
+    "test:fechamento": "tsx --test tests/fechamento.ts",
+    "test:legislatura-encerrada": "tsx --test tests/legislatura-encerrada.ts",
+    "test": "pnpm run test:legislatura && pnpm run test:api-legislatura && pnpm run test:regua-fases && pnpm run test:fechamento && pnpm run test:legislatura-encerrada && pnpm run test:acesso && pnpm run test:adm && pnpm run test:premiacao && pnpm run test:premiacao-edicoes && pnpm run test:premiacao-minuta && pnpm run test:premiacao-legislatura && pnpm run test:certificado && pnpm run test:seguranca && pnpm run test:newsletter && pnpm run test:tramitacao && pnpm run test:pronunciamentos && pnpm run test:consulta-publica && pnpm run test:ranking-dados"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.20",
+    "@simplewebauthn/server": "^14.2.1",
+    "better-sqlite3": "^11.5.0",
+    "dotenv": "^16.4.5",
+    "hono": "^4.13.28",
+    "openai": "^7.34.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241022.0",
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/node": "^20.16.10",
+    "@types/qrcode": "^1.5.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.4.5",
+    "wrangler": "^3.80.0"
+  }
+}

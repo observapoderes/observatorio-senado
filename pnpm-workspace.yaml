@@ -1,0 +1,6 @@
+packages:
+  - 'apps/*'
+
+# pnpm 10 não roda scripts de instalação por padrão; o SQLite precisa compilar.
+onlyBuiltDependencies:
+  - better-sqlite3
