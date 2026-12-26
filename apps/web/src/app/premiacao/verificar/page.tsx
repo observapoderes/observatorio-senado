@@ -16,6 +16,8 @@ interface Verificacao {
   emitidoEm: string
   edicao: { metodologiaVersao?: string; titulo: string; subtitulo: string; periodo: { inicio: string; fim: string }; apuracaoSha256: string; divulgada: boolean }
   categoria: { titulo: string; descricao: string; ambito: string; concorrentes: number }
+  /** 2 ou 3 no pódio do Grande Prêmio; ausente para quem venceu a categoria. */
+  posicao?: number
   senador: { nome: string; tratamento: string; partido: string; uf: string }
   idsTotal: number
   indicador: { rotulo: string; valor: number; unidade: string; detalhe: string }
@@ -142,7 +144,9 @@ function Verificador() {
 
             <dl className="corpo mt-5 border-t border-tinta">
               {[
-                ['Primeiro lugar em', `${v.categoria.titulo}. ${v.categoria.descricao}`],
+                v.posicao
+                  ? [`${v.posicao}º lugar em`, v.categoria.titulo]
+                  : ['Primeiro lugar em', `${v.categoria.titulo}. ${v.categoria.descricao}`],
                 ['Edição', `${v.edicao.titulo}. ${v.edicao.subtitulo}`],
                 ['Emitido em', dataCurta(v.emitidoEm)],
                 ['Concorrentes na categoria', String(v.categoria.concorrentes)],

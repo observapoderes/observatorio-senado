@@ -90,6 +90,13 @@ interface SenadorPremiado {
   certificados: CertResumo[]
 }
 
+/** O que vai no próximo e-mail, como na API: só o que ainda não saiu; se tudo já saiu, é reenvio de todos. */
+function noProximoEnvio(s: SenadorPremiado): CertResumo[] {
+  const validos = s.certificados.filter((c) => !c.revogadoEm)
+  const pendentes = validos.filter((c) => !c.enviadoEm)
+  return pendentes.length > 0 ? pendentes : validos
+}
+
 interface Snapshot {
   computedAt: string
   total: number
@@ -311,7 +318,7 @@ export default function AdminPremiacaoPage() {
     try {
       const q = new URLSearchParams({ senador: s.senadorCod })
       if (mensagem.trim()) q.set('mensagem', mensagem.trim())
-      if (s.certificados.some((c) => c.enviadoEm)) q.set('reenvio', '1')
+      if (noProximoEnvio(s).some((c) => c.enviadoEm)) q.set('reenvio', '1')
       setPrevia(await chamar(`/edicoes/${ed!.id}/email-previa?${q}`))
     } catch (err) {
       setLog(`Erro: ${(err as Error).message}`)
@@ -390,7 +397,7 @@ export default function AdminPremiacaoPage() {
     if (!ed) return
     const r = await confirmar({
       titulo: 'Divulgar o resultado ao público?',
-      texto: <p>A página pública do prêmio e a API passam a mostrar <strong>{plural(totalCerts, 'vencedor', 'vencedores')}</strong> desta edição. Dá para recolher a divulgação depois, mas quem já viu a página terá visto.</p>,
+      texto: <p>A página pública do prêmio e a API passam a mostrar os vencedores das <strong>{plural(detalhe?.apuracao?.categorias.length ?? 0, 'categoria', 'categorias')}</strong> desta edição. Dá para recolher a divulgação depois, mas quem já viu a página terá visto.</p>,
       rotulo: 'Divulgar o resultado',
       perigo: true,
     })
@@ -402,7 +409,7 @@ export default function AdminPremiacaoPage() {
     if (!ed) return
     const r = await confirmar({
       titulo: 'Recolher a divulgação?',
-      texto: <p>A página pública e a API deixam de mostrar os <strong>{plural(totalCerts, 'vencedor', 'vencedores')}</strong> desta edição. Os certificados continuam válidos e os códigos seguem consultáveis.</p>,
+      texto: <p>A página pública e a API deixam de mostrar os vencedores das <strong>{plural(detalhe?.apuracao?.categorias.length ?? 0, 'categoria', 'categorias')}</strong> desta edição. Os certificados continuam válidos e os códigos seguem consultáveis.</p>,
       rotulo: 'Recolher a divulgação',
     })
     if (r === null) return
@@ -444,7 +451,7 @@ export default function AdminPremiacaoPage() {
 
   async function enviarUm(s: SenadorPremiado, reenvio: boolean) {
     if (!ed) return
-    const n = s.certificados.filter((c) => !c.revogadoEm).length
+    const n = noProximoEnvio(s).length
     const r = await confirmar({
       titulo: `${reenvio ? 'Reenviar' : 'Enviar'} ${plural(n, 'certificado', 'certificados')}?`,
       texto: <p>Sai 1 e-mail para <strong>{s.email}</strong> (gabinete de {s.nome}), com <strong>{plural(n, 'certificado', 'certificados')}</strong> em anexo.</p>,
@@ -457,7 +464,7 @@ export default function AdminPremiacaoPage() {
 
   async function enviarTeste(s: SenadorPremiado) {
     if (!ed) return
-    const n = s.certificados.filter((c) => !c.revogadoEm).length
+    const n = noProximoEnvio(s).length
     const r = await confirmar({
       titulo: 'Enviar o e-mail de teste?',
       texto: <p>Sai 1 e-mail para <strong>{emailTeste.trim()}</strong>, com {plural(n, 'certificado', 'certificados')} de {s.nome} em anexo. O gabinete não recebe nada e o certificado não conta como enviado.</p>,
@@ -700,7 +707,7 @@ export default function AdminPremiacaoPage() {
                   </div>
 
                   {detalhe!.senadores.map((s) => {
-                    const algumEnviado = s.certificados.some((c) => c.enviadoEm)
+                    const algumEnviado = noProximoEnvio(s).some((c) => c.enviadoEm)
                     const alterado = (emails[s.senadorCod] ?? '') !== (s.email ?? '')
                     return (
                       <article key={s.senadorCod} className="certificado" aria-label={`Certificados de ${s.nome}`}>

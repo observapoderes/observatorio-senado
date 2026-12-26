@@ -19,7 +19,7 @@ import {
   REGUA_ANO,
   NOMES_UF,
 } from './premiacao'
-import type { CategoriaApurada, EixoId, IndicadorBruto, Premiacao, Regua } from './premiacao'
+import type { CategoriaApurada, EixoId, IndicadorBruto, Premiacao, Premiado, Regua } from './premiacao'
 import { assinarCertificado, segredoCertificado, sha256Hex } from './assinatura'
 
 /**
@@ -35,7 +35,8 @@ import { assinarCertificado, segredoCertificado, sha256Hex } from './assinatura'
  * Até aprovar, dá para reapurar quantas vezes for preciso. Aprovar trava o
  * resultado (guardado com hash) e emite um certificado por vencedor. Divulgar
  * torna o resultado público; antes disso, só o admin e quem tem o código de um
- * certificado veem alguma coisa.
+ * certificado veem alguma coisa. Depois de aprovar, `emitirPodio` acrescenta os
+ * certificados do 2º e do 3º lugar do Grande Prêmio, sem mexer nos demais.
  */
 
 export type TipoEdicao = 'legislatura' | 'ano'
@@ -563,6 +564,8 @@ export interface DadosCertificado {
     ambito: string
     concorrentes: number
   }
+  /** Colocação no Grande Prêmio (2 ou 3). Ausente no certificado de quem venceu a categoria. */
+  posicao?: number
   senador: {
     codigo: string
     nome: string
@@ -575,8 +578,13 @@ export interface DadosCertificado {
   valor: number
   indicador: IndicadorBruto
   houveDesempate: boolean
-  /** YYYY-MM-DD, data da aprovação. */
+  /** YYYY-MM-DD, data da emissão: a da aprovação ou, no 2º e no 3º lugar, a da emissão complementar. */
   emitidoEm: string
+}
+
+/** "Destaque Nordeste" para quem venceu; "2º lugar no Grande Prêmio" para quem ficou no pódio. */
+export function tituloDoReconhecimento(d: DadosCertificado): string {
+  return d.posicao ? `${d.posicao}º lugar no ${d.categoria.titulo}` : d.categoria.titulo
 }
 
 export interface Certificado {
@@ -672,7 +680,7 @@ function ambito(cat: CategoriaApurada): string {
   return 'Temático'
 }
 
-/** Conteúdo impresso no certificado de um vencedor. Serve à emissão e à minuta. */
+/** Conteúdo impresso no certificado de um vencedor ou de outro premiado do pódio. Serve à emissão e à minuta. */
 export function dadosDoCertificado(
   def: DefinicaoEdicao,
   apuracao: Premiacao,
@@ -681,8 +689,9 @@ export function dadosDoCertificado(
   formaTratamento: string | undefined,
   codigo: string,
   emitidoEm: string,
+  v: Premiado = cat.vencedor,
 ): DadosCertificado {
-  const v = cat.vencedor
+  const noPodio = v.posicao > 1
   return {
     codigo,
     edicao: {
@@ -703,6 +712,7 @@ export function dadosDoCertificado(
       ambito: ambito(cat),
       concorrentes: cat.elegiveis,
     },
+    ...(noPodio ? { posicao: v.posicao } : {}),
     senador: {
       codigo: v.senadorCod,
       nome: v.nome,
@@ -713,7 +723,9 @@ export function dadosDoCertificado(
     idsTotal: v.idsTotal,
     valor: v.valor,
     indicador: v.indicador,
-    houveDesempate: cat.houveDesempate,
+    houveDesempate: noPodio
+      ? cat.podio.some((p) => p.senadorCod !== v.senadorCod && p.valor === v.valor)
+      : cat.houveDesempate,
     emitidoEm,
   }
 }
@@ -795,6 +807,75 @@ export async function aprovarEdicao(env: Env, id: string): Promise<Edicao> {
   return toEdicao(env, (await lerEdicao(env, id))!)
 }
 
+export interface EmissaoDoPodio {
+  /** Códigos criados agora. */
+  emitidos: string[]
+  /** Códigos que já existiam: rodar de novo não emite outro. */
+  existentes: string[]
+}
+
+/**
+ * Emissão complementar: certificados do 2º e do 3º lugar do Grande Prêmio de uma
+ * edição já aprovada ou divulgada. Só acrescenta linhas. O resultado travado, o
+ * hash dele e os certificados dos vencedores não mudam.
+ *
+ * A coluna `categoria_id` guarda `grande_premio:2` e `grande_premio:3`: a unicidade
+ * por edição e categoria impede emitir a mesma colocação duas vezes. Destinatário e
+ * tratamento são os do certificado que o senador já tem na edição; sem nenhum, os
+ * do cadastro oficial.
+ */
+export async function emitirPodio(env: Env, id: string): Promise<EmissaoDoPodio> {
+  const row = await lerEdicao(env, id)
+  if (!row) throw new EdicaoInvalida(`edição ${id} não existe`)
+  if ((row.status !== 'aprovada' && row.status !== 'divulgada') || !row.apuracao_json) {
+    throw new EdicaoInvalida(`o 2º e o 3º lugar só recebem certificado depois da aprovação (status: ${row.status})`)
+  }
+  const sha = await sha256Hex(row.apuracao_json)
+  if (sha !== row.apuracao_sha256) throw new EdicaoInvalida('o resultado guardado não confere com o hash da aprovação')
+  const def = definicaoPorId(id)
+  const apuracao = JSON.parse(row.apuracao_json) as Premiacao
+  const gp = apuracao.categorias.find((c) => c.eixo === 'grande_premio')
+  if (!gp) throw new EdicaoInvalida('a edição não tem Grande Prêmio')
+
+  const certs = await listarCertificados(env, id)
+  const emissao: EmissaoDoPodio = { emitidos: [], existentes: [] }
+  const emitidoEm = hojeBrasilia(env)
+  let cadastro: Awaited<ReturnType<typeof getSenadorList>> | null = null
+  for (const premiado of gp.podio.filter((p) => p.posicao > 1)) {
+    const categoriaId = `${gp.id}:${premiado.posicao}`
+    const existente = certs.find((c) => c.categoriaId === categoriaId)
+    if (existente) {
+      emissao.existentes.push(existente.codigo)
+      continue
+    }
+    const outro = certs.find((c) => c.senadorCod === premiado.senadorCod)
+    if (!outro) cadastro ??= await getSenadorList(env, legislaturaDe(def.legislatura)).catch(() => [])
+    const oficial = outro ? undefined : cadastro?.find((s) => s.codigo === premiado.senadorCod)
+    const tratamento = outro?.dados.senador.tratamento ?? oficial?.formaTratamento
+    if (!tratamento) {
+      throw new EdicaoInvalida(`o cadastro do Senado não trouxe a forma de tratamento de ${premiado.nome}; tente de novo`)
+    }
+    const emailOficial = outro?.emailOficial ?? (oficial?.email?.trim() || null)
+    const codigo = novoCodigo(def.prefixo)
+    const json = JSON.stringify(dadosDoCertificado(def, apuracao, sha, gp, tratamento, codigo, emitidoEm, premiado))
+    const r = await env.SENADO_DB.prepare(
+      `INSERT INTO premiacao_certificados
+         (codigo, edicao_id, categoria_id, senador_cod, dados_json, assinatura,
+          emitido_em, email, email_oficial)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (edicao_id, categoria_id) DO NOTHING`,
+    )
+      .bind(codigo, id, categoriaId, premiado.senadorCod, json,
+        await assinarCertificado(segredoCertificado(env), codigo, json), emitidoEm,
+        outro?.email ?? emailOficial, emailOficial)
+      .run()
+    if (r.meta?.changes) emissao.emitidos.push(codigo)
+    // Outro pedido emitiu a mesma colocação entre a leitura e a gravação: vale o que ficou no banco.
+    else emissao.existentes.push((await listarCertificados(env, id)).find((c) => c.categoriaId === categoriaId)!.codigo)
+  }
+  return emissao
+}
+
 /**
  * Desfaz a aprovação, apagando os certificados. Só enquanto nenhum saiu por
  * e-mail: certificado entregue não some, se revoga.
@@ -859,7 +940,7 @@ export async function obterCertificado(env: Env, codigo: string): Promise<Certif
   return row ? toCert(row) : null
 }
 
-const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+export const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /** Define o destinatário de todos os certificados do senador na edição. */
 export async function definirEmail(
@@ -941,6 +1022,8 @@ export interface Verificacao {
   emitidoEm: string
   edicao: DadosCertificado['edicao'] & { divulgada: boolean }
   categoria: DadosCertificado['categoria']
+  /** Colocação no Grande Prêmio (2 ou 3). Ausente para quem venceu a categoria. */
+  posicao?: number
   senador: Omit<DadosCertificado['senador'], 'codigo'>
   idsTotal: number
   indicador: IndicadorBruto
@@ -984,6 +1067,7 @@ export async function verificarCertificado(env: Env, bruto: string): Promise<Ver
     emitidoEm: row.emitido_em,
     edicao: { ...d.edicao, divulgada: row.status_edicao === 'divulgada' },
     categoria: d.categoria,
+    posicao: d.posicao,
     senador: {
       nome: d.senador.nome,
       tratamento: d.senador.tratamento,

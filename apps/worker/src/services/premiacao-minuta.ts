@@ -2,7 +2,7 @@ import type { Env } from '../types'
 import { getSenadorList } from './legis'
 import { hojeBrasilia, legislatura } from './legislatura'
 import type { Premiacao, CategoriaApurada } from './premiacao'
-import { dadosDoCertificado, definicaoPorId, EdicaoInvalida, lerEmailsGuardados, listarCertificados, obterEdicao } from './premiacao-edicoes'
+import { dadosDoCertificado, definicaoPorId, EdicaoInvalida, lerEmailsGuardados, listarCertificados, obterEdicao, tituloDoReconhecimento } from './premiacao-edicoes'
 import type { Certificado, DefinicaoEdicao, Edicao } from './premiacao-edicoes'
 import { FROM_EMAIL, REPLY_TO, montarEmail } from './premiacao-email'
 import { htmlCertificado, imprimirPdf, nomeArquivo } from './certificado'
@@ -102,7 +102,7 @@ export async function prontidaoDaEdicao(env: Env, edicao: Edicao, apuracao: Prem
         tratamento: l[0].dados.senador.tratamento,
         partido: l[0].dados.senador.partido,
         uf: l[0].dados.senador.uf,
-        categorias: l.map((x) => ({ id: x.categoriaId, titulo: x.dados.categoria.titulo })),
+        categorias: l.map((x) => ({ id: x.categoriaId, titulo: tituloDoReconhecimento(x.dados) })),
         email,
         origemEmail: !email ? 'ausente' : doGuardado ? 'guardado' : email === oficial ? 'oficial' : 'digitado',
         guardadoEm: doGuardado ? g.lidoEm : undefined,

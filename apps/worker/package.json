@@ -10,6 +10,7 @@
     "test:premiacao-edicoes": "tsx tests/premiacao-edicoes.ts",
     "test:premiacao-minuta": "tsx --test tests/premiacao-minuta.ts",
     "test:premiacao-legislatura": "tsx --test tests/premiacao-legislatura.ts",
+    "test:premiacao-podio": "tsx --test tests/premiacao-podio.ts",
     "test:certificado": "tsx --test tests/certificado.ts",
     "node:server": "tsx src/runtime/node/server.ts",
     "node:cron": "tsx src/runtime/node/cron.ts",
@@ -26,7 +27,7 @@
     "test:acesso": "tsx --test tests/acesso.ts",
     "test:fechamento": "tsx --test tests/fechamento.ts",
     "test:legislatura-encerrada": "tsx --test tests/legislatura-encerrada.ts",
-    "test": "pnpm run test:legislatura && pnpm run test:api-legislatura && pnpm run test:regua-fases && pnpm run test:fechamento && pnpm run test:legislatura-encerrada && pnpm run test:acesso && pnpm run test:adm && pnpm run test:premiacao && pnpm run test:premiacao-edicoes && pnpm run test:premiacao-minuta && pnpm run test:premiacao-legislatura && pnpm run test:certificado && pnpm run test:seguranca && pnpm run test:newsletter && pnpm run test:tramitacao && pnpm run test:pronunciamentos && pnpm run test:consulta-publica && pnpm run test:ranking-dados"
+    "test": "pnpm run test:legislatura && pnpm run test:api-legislatura && pnpm run test:regua-fases && pnpm run test:fechamento && pnpm run test:legislatura-encerrada && pnpm run test:acesso && pnpm run test:adm && pnpm run test:premiacao && pnpm run test:premiacao-edicoes && pnpm run test:premiacao-minuta && pnpm run test:premiacao-podio && pnpm run test:premiacao-legislatura && pnpm run test:certificado && pnpm run test:seguranca && pnpm run test:newsletter && pnpm run test:tramitacao && pnpm run test:pronunciamentos && pnpm run test:consulta-publica && pnpm run test:ranking-dados"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.20",

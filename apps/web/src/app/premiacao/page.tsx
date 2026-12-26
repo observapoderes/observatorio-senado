@@ -243,7 +243,8 @@ export default async function PremiacaoPage() {
 
       <Secao id="certificado" titulo="Conferir um certificado">
         <P>
-          Cada vencedor recebe um certificado com código e QR. Qualquer pessoa pode conferir se o documento foi emitido pelo Observatório.
+          Cada vencedor recebe um certificado com código e QR. No Grande Prêmio, o segundo e o terceiro lugares também recebem. Qualquer pessoa
+          pode conferir se o documento foi emitido pelo Observatório.
         </P>
         <div className="mt-4">
           <Link href="/premiacao/verificar/" className={estiloBotao('secundario', 'inline-flex items-center')}>

@@ -26,6 +26,7 @@ import {
   definirEmail,
   edicaoDivulgada,
   edicoesPossiveis,
+  emitirPodio,
   iniciarApuracao,
   lerPdf,
   listarCertificados,
@@ -35,6 +36,7 @@ import {
   obterEdicao,
   obterScores,
   revogarCertificado,
+  tituloDoReconhecimento,
   verificarCertificado,
 } from '../services/premiacao-edicoes'
 import type { Certificado } from '../services/premiacao-edicoes'
@@ -408,7 +410,7 @@ function porSenador(certs: Certificado[]) {
     certificados: lista.map((x) => ({
       codigo: x.codigo,
       categoriaId: x.categoriaId,
-      categoria: x.dados.categoria.titulo,
+      categoria: tituloDoReconhecimento(x.dados),
       eixo: x.dados.categoria.eixo,
       pdfGerado: x.pdfGerado,
       pdfSha256: x.pdfSha256,
@@ -499,6 +501,28 @@ admin.post('/edicoes/:id/aprovar', async (c) => {
   return c.json({ edicao })
 })
 
+/**
+ * Certificados do 2º e do 3º lugar do Grande Prêmio, com os PDFs. Repetir não emite
+ * de novo; só completa o PDF que faltar. Nenhum e-mail sai aqui.
+ */
+admin.post('/edicoes/:id/podio', async (c) => {
+  const id = c.req.param('id')
+  const { emitidos, existentes } = await emitirPodio(c.env, id)
+  for (const codigo of [...emitidos, ...existentes]) await pdfDoCertificado(c.env, codigo)
+  const certificados = (await listarCertificados(c.env, id))
+    .filter((x) => x.dados.posicao)
+    .map((x) => ({
+      codigo: x.codigo,
+      senadorCod: x.senadorCod,
+      nome: x.dados.senador.nome,
+      categoria: tituloDoReconhecimento(x.dados),
+      pdfSha256: x.pdfSha256,
+      novo: emitidos.includes(x.codigo),
+      enviadoEm: x.enviadoEm,
+    }))
+  return c.json({ emitidos: emitidos.length, certificados })
+})
+
 admin.post('/edicoes/:id/cancelar-aprovacao', async (c) => {
   return c.json({ edicao: await cancelarAprovacao(c.env, c.req.param('id')) })
 })
@@ -521,22 +545,28 @@ admin.get('/edicoes/:id/email-previa', async (c) => {
   const p = await previaEmail(c.env, c.req.param('id'), senadorCod, {
     mensagem: c.req.query('mensagem') ?? undefined,
     reenvio: c.req.query('reenvio') === '1',
+    codigos: c.req.queries('codigo'),
   })
   if (!p) return c.json({ error: 'sem certificados válidos para este senador' }, 404)
   return c.json(p)
 })
 
 admin.post('/edicoes/:id/enviar', async (c) => {
-  const body = await c.req.json<{ senadorCod?: string; mensagem?: string; paraTeste?: string }>()
+  const body = await c.req.json<{
+    senadorCod?: string; mensagem?: string; paraTeste?: string; codigos?: string[]; para?: string; reenvio?: boolean
+  }>()
   if (!body.senadorCod) return c.json({ error: 'senadorCod obrigatório' }, 400)
   const r = await enviarCertificados(c.env, c.req.param('id'), body.senadorCod, {
     mensagem: body.mensagem,
     paraTeste: body.paraTeste?.trim() || undefined,
+    codigos: body.codigos,
+    para: body.para?.trim() || undefined,
+    reenvio: body.reenvio,
   })
   return c.json(r, r.ok ? 200 : 502)
 })
 
-/** Envia a todos com e-mail definido que ainda não receberam. Um por vez. */
+/** Envia só os certificados que ainda não saíram, a quem tem e-mail definido. Um por vez. */
 admin.post('/edicoes/:id/enviar-pendentes', async (c) => {
   const body = await c.req.json<{ mensagem?: string }>().catch(() => ({} as { mensagem?: string }))
   const id = c.req.param('id')
@@ -546,7 +576,7 @@ admin.post('/edicoes/:id/enviar-pendentes', async (c) => {
   const resultados = []
   for (const g of grupos) {
     resultados.push(
-      await enviarCertificados(c.env, id, g.senadorCod, { mensagem: body.mensagem }).catch((err) => ({
+      await enviarCertificados(c.env, id, g.senadorCod, { mensagem: body.mensagem, soPendentes: true }).catch((err) => ({
         senadorCod: g.senadorCod, para: g.email!, ok: false, certificados: [], erro: String(err),
       })),
     )
