@@ -311,6 +311,11 @@ E_ajustado = (n_efetivo × E + 12 × média_referência) / (n_efetivo + 12)`}</B
           vice-presidências, mesas e secretarias). Com uma presidência em andamento, a taxa de relatorias é multiplicada por cerca de 0,77; com
           duas, por 0,63.
         </P>
+        <P>
+          O registro do Senado nem sempre informa quando uma função terminou. Até a 57ª Legislatura, função sem data de fim conta como em
+          andamento, inclusive no prêmio. A partir da 58ª Legislatura, ela também conta como encerrada quando o Senado mostra que o senador já
+          deixou o colegiado ou o exercício do mandato.
+        </P>
       </Secao>
 
       <Secao id="padronizacao" titulo="Padronização estatística">

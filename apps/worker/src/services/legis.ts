@@ -12,8 +12,10 @@ import { resumirAutorias } from './proposicoes'
 import { comMemoria } from './memoria'
 import {
   anosDaColeta, dataOficialDoPremio, eleitoEm, hojeBrasilia, legislatura, legislaturaCorrente, mesesDecorridos, MESES_REGUA_NOTA, periodoDaLegislatura,
+  ULTIMA_LEGISLATURA_COM_FUNCAO_SEM_FIM_ATIVA,
 } from './legislatura'
 import type { Legislatura } from './legislatura'
+import { contarCargos } from './cargos'
 
 const CACHE_TTL_SECONDS = 6 * 60 * 60 // 6h
 
@@ -43,6 +45,8 @@ export interface Periodo {
 export interface OpcoesColeta {
   periodo?: Periodo
   janelaCompleta?: boolean
+  /** Fim do exercício do senador (AAAA-MM-DD), se saiu. Encerra as funções dele a partir da 58ª Legislatura. */
+  fimExercicio?: string
 }
 
 /** Anos civis que a coleta soma (discursos, apartes e CEAP são anuais). */
@@ -743,6 +747,7 @@ export async function getRawDimensions(
   const base = env.LEGIS_BASE_URL
   const { periodo } = opcoes
   const hojeDia = hojeBrasilia(env)
+  const encerraPeloRegistro = leg.numero > ULTIMA_LEGISLATURA_COM_FUNCAO_SEM_FIM_ATIVA
   const anos = anosDoPeriodo(env, leg, opcoes)
   // Piso na abertura da legislatura (ou do período) e teto no menor entre hoje
   // e o fim dela (ou do período). As fontes são as mesmas (e o mesmo cache);
@@ -766,6 +771,7 @@ export async function getRawDimensions(
     votacoesComissaoResult,
     liderancasResult,
     cargosResult,
+    comissoesResult,
     ...discursosEApartes
   ] = await Promise.allSettled([
     cachedFetch(
@@ -793,6 +799,13 @@ export async function getRawDimensions(
       `legis:${codigo}:cargos`,
       `${base}/senador/${encodeURIComponent(codigo)}/cargos.json`,
     ).catch(() => null),
+    encerraPeloRegistro
+      ? cachedFetch(
+          env,
+          `legis:${codigo}:comissoes`,
+          `${base}/senador/${encodeURIComponent(codigo)}/comissoes.json`,
+        )
+      : null,
     ...discursosPromises,
     ...apartesPromises,
   ])
@@ -883,106 +896,28 @@ export async function getRawDimensions(
   )
 
   // ----- Cargos de liderança (ajuste estrutural Fiscalização) -----
-  // Conta lideranças e cargos exercidos na legislatura — ativos contam
-  // peso 1.0; cargos já encerrados (mas dentro da legislatura) contam 0.4,
-  // pois ainda evidenciam acesso estrutural a relatorias durante o período.
-  const cargosTitulos: string[] = []
-  let cargosPeso = 0 // soma contínua para o ajuste
+  // Sem as participações, cargo encerrado contaria como ativo: a falha interrompe a
+  // apuração do senador. Quem não tem comissão recebe da fonte uma lista vazia, com 200.
+  if (encerraPeloRegistro && (comissoesResult.status !== 'fulfilled' || !comissoesResult.value)) {
+    throw new Error(`falha ao coletar participações em comissões de ${codigo}`)
+  }
+  // Ativos contam 1.0 e encerrados dentro da legislatura 0.4 (ver services/cargos.ts).
   // Num período fechado, "ativo" é quem ainda ocupava o cargo no fim dele.
   const corteCargos = periodo?.fim ?? leg.fim
-  const hoje = corteCargos < hojeDia ? corteCargos : hojeDia
-
-  // Janela já fechada (legislatura encerrada ou período passado): quem ocupava o
-  // cargo até o último dia dela, `fim >= corte`, ainda o ocupava no fim.
-  const janelaFechada = hojeDia >= corteCargos
-
-  function classificarPeriodo(
-    inicio: string,
-    fim: string,
-  ): 'ativo' | 'passado' | 'fora' {
-    // Começou depois do corte (Mesa e comissões da legislatura seguinte): não é desta.
-    // Sem `periodo` o corte é o fim da legislatura, não "hoje", para o semanal não mudar.
-    if (inicio && inicio.slice(0, 10) > (periodo ? hoje : corteCargos)) return 'fora'
-    const aberto = (f: string) => !f || (janelaFechada ? f >= hoje : f > hoje)
-    if (!inicio || inicio < inicioJanela) {
-      // Pode ainda estar ativo embora tenha começado antes — vale como ativo
-      if (aberto(fim)) return 'ativo'
-      // Terminável antes ou durante a leg
-      if (fim >= inicioJanela) return 'passado'
-      return 'fora'
-    }
-    // Iniciado na legislatura
-    if (aberto(fim)) return 'ativo'
-    return 'passado'
-  }
-
-  if (liderancasResult.status === 'fulfilled' && liderancasResult.value) {
-    const val = liderancasResult.value as Record<string, unknown>
-    const lid = val?.LiderancaParlamentar as Record<string, unknown>
-    const parl = lid?.Parlamentar as Record<string, unknown>
-    const itens = extractList(parl ?? lid ?? val, ['Liderancas', 'Lideranca'])
-    const titulosVistos = new Set<string>()
-    for (const it of itens as Record<string, unknown>[]) {
-      const dataIni = String(it?.DataInicio ?? it?.DataDesignacao ?? '')
-      const dataFim = String(it?.DataFim ?? it?.DataTermino ?? '')
-      const periodo = classificarPeriodo(dataIni, dataFim)
-      if (periodo === 'fora') continue
-      const desc = String(
-        it?.DescricaoTipoLideranca ?? it?.DescricaoCargo ?? 'Liderança',
-      )
-      const partidoSigla = String(
-        (it?.Partido as Record<string, unknown>)?.SiglaPartido ?? '',
-      )
-      const blocoNome = String(
-        (it?.Bloco as Record<string, unknown>)?.ApelidoBloco ??
-          (it?.Bloco as Record<string, unknown>)?.NomeBloco ?? '',
-      )
-      const entidade = partidoSigla || blocoNome
-      const sufixo = periodo === 'ativo' ? '' : ' (encerrado)'
-      const titulo = entidade ? `${desc} — ${entidade}${sufixo}` : `${desc}${sufixo}`
-      if (titulosVistos.has(titulo)) continue
-      titulosVistos.add(titulo)
-      cargosTitulos.push(titulo)
-      cargosPeso += periodo === 'ativo' ? 1.0 : 0.4
-    }
-  }
-
-  if (cargosResult.status === 'fulfilled' && cargosResult.value) {
-    const val = cargosResult.value as Record<string, unknown>
-    const car = val?.CargoParlamentar as Record<string, unknown>
-    const parl = car?.Parlamentar as Record<string, unknown>
-    const itens = extractList(parl ?? car ?? val, ['Cargos', 'Cargo'])
-    for (const it of itens as Record<string, unknown>[]) {
-      const desc = String(it?.DescricaoCargo ?? '')
-      const dl = desc.toLowerCase()
-      // Só contar cargos com poder estrutural (presidência, vice, mesa, secretaria)
-      const relevante =
-        dl.includes('presidente') ||
-        dl.includes('mesa') ||
-        dl.includes('vice') ||
-        dl.includes('secret')
-      if (!relevante) continue
-      const dataIni = String(it?.DataInicio ?? '')
-      const dataFim = String(it?.DataFim ?? '')
-      const periodo = classificarPeriodo(dataIni, dataFim)
-      if (periodo === 'fora') continue
-      const orgao = String(
-        (it?.IdentificacaoComissao as Record<string, unknown>)
-          ?.NomeComissao ??
-          it?.NomeOrgao ??
-          '',
-      )
-      const titulo = orgao ? `${desc} — ${orgao}` : desc
-      // Cargo que começou antes da legislatura e não traz data de fim: o registro
-      // não diz se segue valendo, então a tela não o chama de "hoje".
-      const semFim = periodo === 'ativo' && !dataFim && (!dataIni || dataIni < inicioJanela)
-      const sufixo = periodo !== 'ativo' ? ' (encerrado)' : semFim ? ' (sem data de fim)' : ''
-      cargosTitulos.push(titulo + sufixo)
-      cargosPeso += periodo === 'ativo' ? 1.0 : 0.4
-    }
-  }
-
-  const cargosLideranca = Math.round(cargosPeso * 10) / 10
+  const { cargosLideranca, cargosTitulos } = contarCargos(
+    liderancasResult.status === 'fulfilled' ? liderancasResult.value : null,
+    cargosResult.status === 'fulfilled' ? cargosResult.value : null,
+    comissoesResult.status === 'fulfilled' ? comissoesResult.value : null,
+    {
+      inicioJanela,
+      corteCargos,
+      hoje: corteCargos < hojeDia ? corteCargos : hojeDia,
+      janelaFechada: hojeDia >= corteCargos,
+      temPeriodo: !!periodo,
+      encerraPeloRegistro,
+      fimExercicio: opcoes.fimExercicio,
+    },
+  )
 
   return {
     ...autorias,

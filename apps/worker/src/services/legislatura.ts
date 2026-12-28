@@ -37,6 +37,15 @@ export const ULTIMA_LEGISLATURA_COM_PRIMEIRO_ANO_INTEIRO = 57
  */
 export const JANELA_EXATA_NO_FECHAMENTO = true
 
+/**
+ * Até esta legislatura, função sem data de fim no registro do Senado conta como em
+ * andamento (peso 1,0 no ajuste da Fiscalização). Das seguintes em diante, as
+ * participações do senador no colegiado e o fim do exercício dele também encerram a
+ * função (ver `services/cargos.ts`). A 57ª termina com a regra com que foi publicada
+ * e premiada, inclusive no ranking final e nas edições anuais.
+ */
+export const ULTIMA_LEGISLATURA_COM_FUNCAO_SEM_FIM_ATIVA = 57
+
 /** Nos primeiros dias da legislatura a lista do Senado ainda se completa: a coleta de abertura se repete todo dia. */
 export const DIAS_COLETA_DIARIA_ABERTURA = 14
 

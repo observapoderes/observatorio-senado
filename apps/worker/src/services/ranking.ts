@@ -263,7 +263,12 @@ export async function computeRanking(
     for (let i = 0; i < faltantes.length; i += BATCH) {
       const slice = faltantes.slice(i, i + BATCH)
       const results = await Promise.allSettled(
-        slice.map((cod) => getRawDimensions(env, cod, leg, coleta)),
+        slice.map((cod) =>
+          getRawDimensions(env, cod, leg, {
+            ...coleta,
+            fimExercicio: senadores.find((s) => s.codigo === cod)?.dataFimExercicio,
+          }),
+        ),
       )
       for (let j = 0; j < slice.length; j++) {
         const r = results[j]

@@ -272,6 +272,17 @@ escritórios de apoio vêm do último ranking semanal da legislatura, porque ess
 listas do Senado não têm data; cargos que começam depois do fim da legislatura
 não contam, e quem cumpriu o mandato até o último dia consta como em exercício.
 
+**Funções sem data de fim.** Acréscimo de 28 de dezembro de 2026. O registro de
+cargos do Senado nem sempre informa quando a função terminou. Até a 57ª
+Legislatura, função sem data de fim conta como em andamento (peso 1) no ajuste da
+Fiscalização, também no ranking final, na edição do prêmio e nas edições anuais. A
+partir da 58ª, duas regras a encerram: se o senador só tem participações encerradas
+no colegiado, vale a maior data de fim delas, desde que posterior ao início da
+função; se deixou o exercício antes do corte,
+as funções ainda abertas contam como encerradas (peso 0,4). Aplicada à 57ª, a regra
+nova mudaria parte das notas da Fiscalização. A constante é
+`ULTIMA_LEGISLATURA_COM_FUNCAO_SEM_FIM_ATIVA`.
+
 **Troca de fase.** No dia em que a régua muda (7º, 13º e 25º mês), o job diário
 recalcula a legislatura corrente, sem esperar o cálculo semanal. As respostas
 da API informam a fase do cálculo que estão entregando.

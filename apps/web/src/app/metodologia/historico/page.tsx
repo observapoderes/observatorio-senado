@@ -35,6 +35,31 @@ const quando = (d: string) => (d.length === 7 ? `${MESES[Number(d.slice(5)) - 1]
 // Ordem cronológica inversa. Acrescente a entrada nova no começo da lista.
 const ENTRADAS_FIXAS: Entrada[] = [
   {
+    id: 'funcoes-sem-data-de-fim',
+    data: '2026-12-28',
+    titulo: 'Fiscalização: aprimoramento na contagem de funções, a partir da 58ª Legislatura',
+    tipo: 'Método',
+    mudou: (
+      <>
+        O ajuste da dimensão <Link href="/metodologia/#fiscalizacao" className="ligacao">Fiscalização</Link> passa a usar mais dois registros do
+        Senado para saber se uma função terminou: as participações do senador em cada colegiado e o fim do exercício do mandato. A regra vale a
+        partir da 58ª Legislatura, que começa em 1º de fevereiro de 2027.
+      </>
+    ),
+    porque: (
+      <>
+        O registro de cargos do Senado nem sempre traz a data de fim. Até a 57ª Legislatura, função sem essa data conta como em andamento, mesmo
+        quando outro registro indica que ela acabou.
+      </>
+    ),
+    efeito: (
+      <>
+        A 57ª Legislatura segue até o fim com a regra anterior: as notas, as posições e o prêmio dela não mudam com este aprimoramento. Aplicada a
+        ela, a regra nova daria resultado diferente em parte das notas da Fiscalização. Os pesos e a fórmula são os mesmos.
+      </>
+    ),
+  },
+  {
     id: 'premio-data-oficial',
     data: '2026-12-22',
     titulo: 'Prêmio: data oficial em 30 de novembro',

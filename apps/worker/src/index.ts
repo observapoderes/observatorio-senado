@@ -207,7 +207,9 @@ app.post('/admin/warmup', async (c) => {
     const slice = senadores.slice(offset, offset + limit)
 
     const results = await Promise.allSettled(
-      slice.map((s) => getRawDimensions(c.env, s.codigo, leg)),
+      // O fim do exercício entra na conta das funções (Fiscalização): o cache gravado
+      // aqui tem de sair igual ao que o cálculo do ranking grava.
+      slice.map((s) => getRawDimensions(c.env, s.codigo, leg, { fimExercicio: s.dataFimExercicio })),
     )
 
     // Persiste rawDimensions consolidado por senador (1 chave KV por sen)
