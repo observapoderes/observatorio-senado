@@ -97,7 +97,7 @@ export function confirmHtml(token: string): string {
     preheader: 'Falta um clique para receber a newsletter do Observatório do Senado.',
     linhas: `<tr><td class="pad" style="padding:24px 24px 32px;">
 <h1 class="t1" style="margin:0 0 16px;font-family:${FONTE};font-size:32px;line-height:34px;font-weight:700;color:${COR.tinta};">Confirme sua inscrição</h1>
-<p ${P}>Alguém informou este endereço para receber a newsletter do Observatório do Senado, uma edição por semana, às segundas-feiras.</p>
+<p ${P}>Alguém informou este endereço para receber a newsletter do Observatório do Senado, uma edição por mês.</p>
 <p ${P}>Para começar a receber, confirme a inscrição. Você abre uma página e confirma lá.</p>
 <div style="margin:24px 0;">${botaoEmail(url, 'Abrir a página de confirmação')}</div>
 <p class="t2" style="margin:0 0 8px;${ESTILO.apoio}">Se o botão não abrir, copie este endereço no navegador:<br><a class="lk" href="${url}" style="${ESTILO.ligacao}word-break:break-all;">${url}</a></p>
@@ -110,7 +110,7 @@ export function confirmTexto(token: string): string {
   return [
     'Confirme sua inscrição',
     '',
-    'Alguém informou este endereço para receber a newsletter do Observatório do Senado, uma edição por semana, às segundas-feiras.',
+    'Alguém informou este endereço para receber a newsletter do Observatório do Senado, uma edição por mês.',
     'Para começar a receber, abra o endereço abaixo e confirme a inscrição:',
     `${API_BASE}/api/newsletter/confirm?token=${token}`,
     '',
@@ -125,10 +125,10 @@ export function welcomeHtml(unsubToken: string): string {
   const url = `${API_BASE}/api/newsletter/unsubscribe?token=${unsubToken}`
   return moldeEmail({
     titulo: 'Inscrição confirmada',
-    preheader: 'Você receberá uma edição por semana, às segundas-feiras.',
+    preheader: 'Você receberá uma edição por mês.',
     linhas: `<tr><td class="pad" style="padding:24px 24px 32px;">
 <h1 class="t1" style="margin:0 0 16px;font-family:${FONTE};font-size:32px;line-height:34px;font-weight:700;color:${COR.tinta};">Inscrição confirmada</h1>
-<p ${P}>Você vai receber a newsletter do Observatório do Senado: uma edição por semana, às segundas-feiras, com o que mudou no ranking, nas votações e nas matérias dos senadores.</p>
+<p ${P}>Você vai receber a newsletter do Observatório do Senado: uma edição por mês, sobre o mês anterior, com o que mudou no ranking, nas votações e nas matérias dos senadores.</p>
 <div style="margin:24px 0;">${botaoEmail(SITE, 'Ver o ranking dos senadores')}</div>
 <p class="t2" style="margin:0;${ESTILO.apoio}">Para deixar de receber, use o link de cancelamento no fim de cada edição ou <a class="lk" href="${url}" style="${ESTILO.ligacao}">abra a página de cancelamento</a>.</p>
 </td></tr>`,
@@ -140,7 +140,7 @@ export function welcomeTexto(unsubToken: string): string {
   return [
     'Inscrição confirmada',
     '',
-    'Você vai receber a newsletter do Observatório do Senado: uma edição por semana, às segundas-feiras, com o que mudou no ranking, nas votações e nas matérias dos senadores.',
+    'Você vai receber a newsletter do Observatório do Senado: uma edição por mês, sobre o mês anterior, com o que mudou no ranking, nas votações e nas matérias dos senadores.',
     `Ranking: ${SITE}`,
     '',
     `Para deixar de receber: ${API_BASE}/api/newsletter/unsubscribe?token=${unsubToken}`,
@@ -316,7 +316,7 @@ newsletter.post('/confirm', async (c) => {
   return c.html(
     htmlMessage(
       'Inscrição confirmada',
-      'Você vai receber a próxima edição, na segunda-feira.',
+      'Você vai receber a próxima edição mensal, que sai nos primeiros dias do mês.',
     ),
   )
 })
@@ -363,7 +363,8 @@ newsletter.post('/unsubscribe', async (c) => {
 // (scanners de e-mail abrem links sozinhos); o veto acontece no POST.
 // ============================================================================
 
-const EDICAO_RE = /^\d{4}-W\d{2}$/
+/** Mês coberto (2026-12), edição extra (2026-12-extra) e as semanais de até dezembro de 2026 (2026-W53). */
+const EDICAO_RE = /^\d{4}-(?:W\d{2}|\d{2}(?:-extra)?)$/
 
 async function lerVeto(c: any, fonte: Record<string, unknown>): Promise<{ edicao: string; sig: string } | null> {
   const edicao = String(fonte.edicao ?? '')

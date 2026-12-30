@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import DonationWallets from '@/components/DonationWallets'
 import FotoFundo from '@/components/FotoFundo'
+import PassoAPasso from '@/components/PassoAPasso'
 import { P, Secao } from '@/components/texto'
 import { getDonationWallets } from '@/lib/donations'
 import { redes } from '@/lib/meta'
 
 const TITULO = 'Apoie o Observatório do Senado'
 const DESCRICAO =
-  'Contribua com a manutenção técnica, a infraestrutura e o desenvolvimento da plataforma, em criptoativos, sem cadastro. Iniciativa cidadã independente.'
+  'Como contribuir em bitcoin com a manutenção do site, com o passo a passo de cada banco e corretora. Iniciativa cidadã independente.'
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -33,25 +34,24 @@ export default function ApoiePage() {
       <Secao id="como" titulo="Como contribuir" className="!mt-0">
         <P>
           {temEndereco
-            ? 'A contribuição vai direto para um endereço público de criptoativos, mostrado nesta página, sem cadastro nem intermediário. '
+            ? 'A contribuição vai direto para um endereço público de criptoativos, mostrado nesta página, sem cadastro no site. '
             : 'A contribuição será feita direto para um endereço público de criptoativos, sem cadastro nem intermediário. Quando houver um endereço validado, ele aparece aqui. '}
           Ela ajuda a manter hospedagem, banco de dados, processamento periódico, segurança, documentação e desenvolvimento.
         </P>
         <div className="my-8">
           <DonationWallets wallets={wallets} />
         </div>
-        {temEndereco && (
-          <ol className="corpo texto-medida list-decimal space-y-1.5 pl-5">
-            <li>Escolha um ativo e confira a rede indicada no cartão.</li>
-            <li>Copie o endereço ou leia o QR code com sua carteira.</li>
-            <li>Antes de confirmar, compare novamente rede e endereço.</li>
-          </ol>
-        )}
         <P>
           O site não solicita conexão de carteira, assinatura, cadastro ou valor mínimo. A transferência é iniciada e confirmada exclusivamente no
           aplicativo escolhido pelo apoiador.
         </P>
       </Secao>
+
+      {temEndereco && (
+        <Secao id="passo-a-passo" titulo="Passo a passo">
+          <PassoAPasso email="contato@observasenado.org" />
+        </Secao>
+      )}
 
       <Secao id="uso" titulo="Para que os recursos servem">
         <ul className="mt-3 border-t border-linha">
@@ -108,6 +108,9 @@ export default function ApoiePage() {
           Redes públicas registram endereços, valores e horários das transações. O site não solicita o nome do apoiador nem mantém uma lista pública
           de doadores, mas não pode tornar privada uma transação registrada na rede.
         </P>
+
+        <h3 className="titulo-bloco mt-6">Posso contribuir por Pix ou depósito?</h3>
+        <P className="!mt-1">Não. O único meio é o endereço de bitcoin desta página. Pedido de Pix ou depósito em nome do projeto é golpe.</P>
 
         <h3 className="titulo-bloco mt-6">O doador pode influenciar o ranking?</h3>
         <P className="!mt-1">

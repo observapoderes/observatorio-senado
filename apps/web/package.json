@@ -13,7 +13,7 @@
     "test:source": "node --test scripts/generate-public-source.test.mjs",
     "test:marca": "node --test scripts/gerar-marca.test.mjs",
     "test:source-path": "tsx --test src/lib/source-path.test.ts",
-    "test:donations": "tsx --test src/lib/donations.test.ts src/components/DonationWallets.test.tsx",
+    "test:donations": "tsx --test src/lib/donations.test.ts src/components/DonationWallets.test.tsx src/components/PassoAPasso.test.tsx",
     "test:consulta": "tsx --test src/lib/consulta.test.ts",
     "test": "pnpm test:audit && pnpm test:source && pnpm test:marca && pnpm test:source-path && pnpm test:donations && pnpm test:consulta && pnpm test:formato && pnpm test:plenario && pnpm test:inicial && pnpm test:senador && pnpm test:dados && pnpm test:premio && pnpm test:legislatura && pnpm test:build",
     "audit:public": "node scripts/audit-public-output.mjs out",

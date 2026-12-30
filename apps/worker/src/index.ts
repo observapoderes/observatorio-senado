@@ -326,9 +326,9 @@ app.post('/admin/migrate', async (c) => {
 // Newsletter — admin only
 app.post('/admin/newsletter/preview', async (c) => {
   const forcar = c.req.query('forcar') === '1'
-  const semanaCorrente = c.req.query('semanaCorrente') === '1'
+  const mesCorrente = c.req.query('mesCorrente') === '1'
   try {
-    const p = await gerarPreview(c.env, forcar, { semanaCorrente })
+    const p = await gerarPreview(c.env, forcar, { mesCorrente })
     const accept = c.req.header('Accept') ?? ''
     if (accept.includes('text/html')) {
       return c.html(p.html)

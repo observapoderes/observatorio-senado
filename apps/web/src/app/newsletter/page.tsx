@@ -5,9 +5,9 @@ import NewsletterForm from '@/components/NewsletterForm'
 import { redes } from '@/lib/meta'
 import { Lista, P, Secao } from '@/components/texto'
 
-const TITULO = 'Newsletter semanal | Observatório do Senado'
+const TITULO = 'Newsletter mensal | Observatório do Senado'
 const DESCRICAO =
-  'Uma edição por semana, na segunda-feira: votações do Plenário, matérias em andamento e mudanças no ranking. Inscrição com confirmação e cancelamento a qualquer momento.'
+  'Uma edição por mês, sobre o mês anterior: votações do Plenário, matérias em andamento e mudanças no ranking. Inscrição com confirmação e cancelamento a qualquer momento.'
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -20,9 +20,9 @@ export default function NewsletterPage() {
   return (
     <>
       <FotoFundo foto="congresso-amanhecer">
-        <h1 className="titulo-pagina">Uma newsletter por semana, na segunda-feira</h1>
+        <h1 className="titulo-pagina">Uma newsletter por mês</h1>
         <p className="abertura mt-3 max-w-texto">
-          O que o Senado votou, o que está em tramitação e o que mudou no ranking, com um comentário da semana.
+          O que o Senado votou, o que está em tramitação e o que mudou no ranking, com um comentário do mês.
         </p>
       </FotoFundo>
 
@@ -32,17 +32,17 @@ export default function NewsletterPage() {
       </section>
 
       <Secao id="conteudo" titulo="O que chega">
-        <P>A edição sai uma vez por semana, às segundas-feiras. Ela traz:</P>
+        <P>A edição sai uma vez por mês, nos primeiros dias, e trata do mês anterior. Ela traz:</P>
         <Lista>
           <li>as votações nominais do Plenário, com o placar e a posição dos partidos;</li>
           <li>matérias em andamento no Senado;</li>
           <li>notícias do Senado, com link para a fonte;</li>
           <li>as maiores mudanças no ranking e o calendário político;</li>
-          <li>um comentário sobre a semana política e o uso da cota parlamentar.</li>
+          <li>um comentário sobre a política do mês e o uso da cota parlamentar.</li>
         </Lista>
         <P>
           Os números vêm dos mesmos dados oficiais do site, e o IDS continua sendo uma medida do projeto, não oficial. Se uma edição for retida para
-          correção, nada é enviado naquela semana.
+          correção, nada é enviado naquele mês.
         </P>
       </Secao>
 

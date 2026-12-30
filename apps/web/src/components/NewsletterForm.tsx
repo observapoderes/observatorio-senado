@@ -121,7 +121,7 @@ export default function NewsletterForm({
         <>
           <h2 className="titulo-bloco">Receba a newsletter</h2>
           <p className="corpo mb-4 mt-2 texto-medida">
-            Uma edição por semana, na segunda-feira, com os votos do Plenário e as mudanças do ranking. Você cancela quando quiser.
+            Uma edição por mês, com os votos do Plenário e as mudanças do ranking. Você cancela quando quiser.
           </p>
         </>
       )}

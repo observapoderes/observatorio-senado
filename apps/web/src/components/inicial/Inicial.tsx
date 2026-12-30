@@ -174,9 +174,9 @@ export default function Inicial() {
 
       <section className="secao" aria-labelledby="newsletter">
         <h2 id="newsletter" className="titulo-secao">
-          Receba o resumo da semana por e-mail
+          Receba o resumo do mês por e-mail
         </h2>
-        <p className="corpo mt-3 max-w-texto">Uma edição por semana, com o que mudou no ranking e nas votações. Você cancela quando quiser.</p>
+        <p className="corpo mt-3 max-w-texto">Uma edição por mês, com o que mudou no ranking e nas votações. Você cancela quando quiser.</p>
         <div className="mt-4 max-w-[520px]">
           <NewsletterForm variant="inline" />
         </div>

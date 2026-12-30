@@ -205,7 +205,7 @@ export default function AdminNewsletterPage() {
       titulo: `Vetar a edição ${edicao}?`,
       texto: (
         <p>
-          A edição não sai sozinha na segunda-feira, às 14:00. Os {plural(n, 'inscrito ativo', 'inscritos ativos')} não recebem nada por esse envio.
+          A edição não sai sozinha às 14:00 do dia da prévia. Os {plural(n, 'inscrito ativo', 'inscritos ativos')} não recebem nada por esse envio.
           Depois você ainda pode enviá-la à mão, na lista de edições.
         </p>
       ),
@@ -339,7 +339,7 @@ export default function AdminNewsletterPage() {
             {!runsLoading && falhaRuns && (
               <p role="alert">Não foi possível buscar as edições ({falhaRuns}). <button type="button" className="link" onClick={() => void fetchRuns(acesso!)}>Tentar de novo</button></p>
             )}
-            {!runsLoading && !falhaRuns && runs.length === 0 && <p>Nenhuma edição foi gerada ainda. A edição da semana é gerada às segundas, às 09:00.</p>}
+            {!runsLoading && !falhaRuns && runs.length === 0 && <p>Nenhuma edição foi gerada ainda. A edição do mês anterior é gerada na primeira segunda-feira entre os dias 2 e 8, às 09:00.</p>}
             {runs.length > 0 && (
               <div className={selectedRun ? 'duas' : ''}>
                 <div>

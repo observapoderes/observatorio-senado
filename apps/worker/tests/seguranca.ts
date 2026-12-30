@@ -228,6 +228,14 @@ test('M1: link de veto assinado com o ADMIN_SECRET funciona na rota quando VETO_
   assert.match(await r.text(), /Vetar esta edição/)
 })
 
+test('link de veto aceita a edição mensal e a extra', async () => {
+  for (const edicao of ['2026-12', '2026-12-extra']) {
+    db.prepare(`INSERT INTO newsletter_runs (edicao, subject, html, markdown, status) VALUES (?,'Assunto','<p>x</p>','x','preview')`).run(edicao)
+    const r = await app.request(`/api/newsletter/veto?edicao=${edicao}&sig=${await assinarVeto(ADMIN, edicao)}`, {}, env)
+    assert.match(await r.text(), /Vetar esta edição/)
+  }
+})
+
 // ─── M4 / M11 ────────────────────────────────────────────────────────────────
 
 const form = (dados: Record<string, string>) => ({
