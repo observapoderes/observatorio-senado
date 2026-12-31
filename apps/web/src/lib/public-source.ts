@@ -28,3 +28,6 @@ export function findSourceFile(
 ): PublicSourceFile | undefined {
   return sourcePublication.files.find((file) => file.path === filePath)
 }
+
+/** Arquivo com página própria em /codigo/. Os endereços dos demais redirecionam para o GitHub (public/_redirects). */
+export const temPaginaPropria = (filePath: string): boolean => filePath.startsWith('docs/')

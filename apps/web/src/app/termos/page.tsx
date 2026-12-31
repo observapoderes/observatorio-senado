@@ -50,7 +50,7 @@ export default function TermosPage() {
         <P>
           O conteúdo do Observatório do Senado pode ser livremente utilizado, citado e republicado para fins jornalísticos, acadêmicos, cívicos e
           educacionais, mediante atribuição ao Observatório. O código necessário para auditar a metodologia e o funcionamento da plataforma está
-          disponível no próprio site: <Link href="/codigo/" className="ligacao">consultar o código auditável</Link>. A página{' '}
+          no GitHub e em pacote para baixar: <Link href="/codigo/" className="ligacao">consultar o código auditável</Link>. A página{' '}
           <Link href="/dados/" className="ligacao">Dados</Link> traz a planilha e a forma de citar.
         </P>
         <P>

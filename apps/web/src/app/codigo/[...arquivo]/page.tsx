@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { findSourceFile, sourcePublication } from '@/lib/public-source'
+import { findSourceFile, sourcePublication, temPaginaPropria } from '@/lib/public-source'
 import {
   decodeSourceSegment,
   encodeSourceSegment,
@@ -14,7 +14,7 @@ type PageProps = {
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return sourcePublication.files.map((file) => ({
+  return sourcePublication.files.filter((file) => temPaginaPropria(file.path)).map((file) => ({
     arquivo: file.path.split('/').map(encodeSourceSegment),
   }))
 }
@@ -52,7 +52,7 @@ export default async function CodigoArquivoPage({ params }: PageProps) {
     <>
       <nav aria-label="Navegação do código">
         <Link href="/codigo/" prefetch={false} className="ligacao inline-flex min-h-11 items-center">
-          Voltar ao índice do código
+          Voltar à página do código
         </Link>
       </nav>
 

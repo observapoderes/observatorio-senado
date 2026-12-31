@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import { INSTAGRAM } from '@/lib/instagram'
 import { redes } from '@/lib/meta'
 import Link from 'next/link'
 import FotoFundo from '@/components/FotoFundo'
 import { estiloBotao } from '@/components/ui'
-import { Cod, Lista, P, Secao } from '@/components/texto'
+import { Cod, Externa, Lista, P, Secao } from '@/components/texto'
 
 const DESCRICAO =
   'Como contestar um dado do ranking, onde a correção é publicada e os endereços de e-mail do Observatório do Senado para cada assunto.'
@@ -95,6 +96,13 @@ export default function ContatoPage() {
           O Observatório é uma iniciativa independente, sem vínculo com o Senado Federal, com partidos ou com o governo. Os endereços acima
           são do projeto, não de gabinetes.
         </p>
+      </Secao>
+
+      <Secao id="redes" titulo="Redes sociais">
+        <P>
+          No Instagram, o Observatório publica em <Externa href={INSTAGRAM.url}>{INSTAGRAM.nome}</Externa>. Para contestar um dado, use o e-mail,
+          que recebe o link da fonte.
+        </P>
       </Secao>
     </>
   )

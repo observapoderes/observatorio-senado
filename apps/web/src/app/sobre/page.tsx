@@ -22,7 +22,7 @@ const CONFERIR: [string, string, string][] = [
   ['/', 'Senadores', 'a nota, a posição e os números que entraram no cálculo de cada um'],
   ['/metodologia/', 'Como é calculado', 'a fórmula, os pesos e o que a nota não mede'],
   ['/dados/', 'Dados', 'a planilha do ranking, o dicionário dos campos e a forma de citar'],
-  ['/codigo/', 'Código', 'o código que coleta os dados e calcula a nota, com hash de cada arquivo'],
+  ['/codigo/', 'Código', 'o código que coleta os dados e calcula a nota, no GitHub e em pacote para conferir'],
   ['/metodologia/historico/', 'Histórico de correções', 'cada mudança de método e cada erro corrigido, com data, motivo e efeito'],
   ['/contato/#correcoes', 'Contestar um dado', 'como apontar um número que não bate com a fonte oficial'],
 ]
@@ -71,6 +71,19 @@ export default function SobrePage() {
           </p>
         </div>
       </div>
+
+      <Secao id="mantenedor" titulo="Quem mantém">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/observatorio-dos-poderes/assinatura-horizontal.svg" alt="Observatório dos Poderes" width={172} height={48} loading="lazy" className="mt-6 h-12 w-auto" />
+        <P>
+          O Observatório do Senado é um projeto do Observatório dos Poderes, que reúne projetos independentes de acompanhamento dos Poderes da
+          República com dados públicos. O outro é o <Externa href="https://observacamara.org">Observatório da Câmara</Externa>.
+        </P>
+        <P>
+          O Observatório dos Poderes não é órgão público e também não tem vínculo com o Senado Federal, a Câmara dos Deputados, partidos,
+          mandatos, campanhas ou governos.
+        </P>
+      </Secao>
 
       <Secao id="numeros" titulo="Por que números">
         <P>

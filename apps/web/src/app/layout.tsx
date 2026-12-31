@@ -6,6 +6,7 @@ import AvisoLegislaturaNova from '@/components/AvisoLegislaturaNova'
 import Miolo from '@/components/Miolo'
 import Assinatura from '@/components/marca/Assinatura'
 import { Archivo } from 'next/font/google'
+import { INSTAGRAM } from '@/lib/instagram'
 import { legislaturaDoBuild } from '@/lib/legislatura-build'
 import { rotuloLegislatura } from '@/lib/legislatura'
 import { LegislaturaProvider } from '@/lib/legislatura-contexto'
@@ -87,6 +88,7 @@ const GRUPOS_RODAPE: { titulo: string; itens: { href: string; rotulo: string; ex
       { href: '/contato/#correcoes', rotulo: 'Contestar um dado' },
       { href: '/contato/', rotulo: 'Contato' },
       { href: '/newsletter/', rotulo: 'Newsletter' },
+      { href: INSTAGRAM.url, rotulo: 'Instagram', externo: true },
     ],
   },
   {
@@ -148,7 +150,12 @@ export default async function RootLayout({
                 <div className="md:col-span-4">
                   <Link href="/" prefetch={false} className="inline-block" style={{ textDecoration: 'none' }} aria-label="Observatório do Senado, página inicial">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/marca/assinatura-horizontal-branca.svg" alt="" width={143} height={40} loading="lazy" className="h-10 w-auto" />
+                    <img src="/marca/assinatura-horizontal-branca.svg" alt="" width={215} height={60} loading="lazy" className="h-[60px] w-auto" />
+                  </Link>
+                  {/* Crédito do mantenedor: 40 px, dois terços da assinatura do projeto e afastado dela a própria altura. */}
+                  <Link href="/sobre/#mantenedor" prefetch={false} className="mt-10 flex w-max" style={{ textDecoration: 'none' }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/observatorio-dos-poderes/credito-branca.svg" alt="Mantido pelo Observatório dos Poderes" width={228} height={40} loading="lazy" className="h-10 w-auto max-w-none" />
                   </Link>
                 </div>
                 <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 md:col-span-8">
